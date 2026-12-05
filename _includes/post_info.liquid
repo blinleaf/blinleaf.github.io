@@ -1,0 +1,25 @@
+{% comment %}
+  Sets post_link, post_target, read_time and post_author for one post (no output).
+  Shared by the blog cards and the archive. Usage: {% include post_info.liquid post=post %}
+{% endcomment %}
+{% assign info_post = include.post %}
+
+{% if info_post.external_source == blank %}
+  {% assign read_time = info_post.content | number_of_words: 'auto' | divided_by: 180 | plus: 1 %}
+{% else %}
+  {% assign read_time = info_post.feed_content | strip_html | number_of_words: 'auto' | divided_by: 180 | plus: 1 %}
+{% endif %}
+
+{% if info_post.redirect == blank %}
+  {% assign post_link = info_post.url | relative_url %}
+  {% assign post_target = '' %}
+{% elsif info_post.redirect contains '://' %}
+  {% assign post_link = info_post.redirect %}
+  {% assign post_target = '_blank' %}
+{% else %}
+  {% assign post_link = info_post.redirect | relative_url %}
+  {% assign post_target = '' %}
+{% endif %}
+
+{% capture default_author %}{{ site.scholar.first_name | first }} {{ site.scholar.last_name | first }}{% endcapture %}
+{% assign post_author = info_post.author | default: default_author %}

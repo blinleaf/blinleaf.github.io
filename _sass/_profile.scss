@@ -1,0 +1,270 @@
+/*******************************************************************************
+ * Profile (home) page: bio + contact, sticky section nav, publications and CV
+ ******************************************************************************/
+
+// --navbar-height is measured by the script in _layouts/about.liquid; 57px is the desktop fallback
+$navbar-height: var(--navbar-height, 57px);
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.profile-page {
+  // Contact links right after the bio
+
+  .profile-contact {
+    margin: 1.25rem 0 0.5rem;
+
+    .contact-icons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 1.1rem;
+      font-size: 1.6rem;
+
+      a {
+        display: inline-flex;
+        color: var(--global-text-color);
+        transition: transform 0.15s ease-in-out;
+
+        i::before {
+          color: var(--global-text-color);
+          transition: color 0.15s ease-in-out;
+        }
+
+        img,
+        svg {
+          width: 1.6rem;
+          height: 1.6rem;
+        }
+
+        &:hover {
+          text-decoration: none;
+          transform: translateY(-2px);
+
+          i::before {
+            color: var(--global-theme-color);
+          }
+        }
+      }
+    }
+
+    .contact-note {
+      margin-top: 0.5rem;
+      color: var(--global-text-color-light);
+      font-size: 0.85rem;
+    }
+  }
+
+  // Sticky in-page navigation
+
+  .profile-nav {
+    position: sticky;
+    top: $navbar-height;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 2rem 0 0.5rem;
+    padding: 0.6rem 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    background: var(--global-bg-color);
+    border-bottom: 1px solid var(--blog-border);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    a {
+      padding: 0.3rem 0.85rem;
+      color: var(--global-text-color-light);
+      font-size: 0.92rem;
+      border-radius: 999px;
+      transition:
+        background 0.15s,
+        color 0.15s;
+
+      &:hover {
+        color: var(--global-text-color);
+        text-decoration: none;
+        background: var(--blog-soft-bg);
+      }
+
+      &.active {
+        color: var(--global-bg-color);
+        background: var(--global-text-color);
+      }
+    }
+
+    .profile-nav-cv {
+      margin-left: auto;
+      color: var(--global-text-color);
+      border: 1px solid var(--blog-border);
+    }
+  }
+
+  // Sections
+
+  .profile-section {
+    margin-top: 2.5rem;
+    scroll-margin-top: calc(#{$navbar-height} + 4rem);
+
+    > h2 {
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--global-text-color);
+      border-bottom: 1px solid var(--blog-border);
+    }
+  }
+
+  .profile-more {
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-weight: 500;
+  }
+
+  // Publications: the "selected" label mirrors the theme's year headings (.publications h2.bibliography)
+
+  h3.pub-group {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    padding-top: 1rem;
+    color: var(--global-divider-color);
+    font-size: 2rem;
+    font-weight: 300;
+    text-align: right;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  // the section heading already draws a rule, so the first group label needs no line of its own
+  .profile-section > h2 + .publications > h2.bibliography:first-child,
+  .profile-section > h2 + h3.pub-group {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .publications ol.bibliography li {
+    margin-bottom: 0.5rem;
+    padding: 0.75rem 0.5rem;
+    border-radius: 8px;
+    transition: background 0.2s;
+
+    &:hover {
+      background: var(--blog-soft-bg);
+    }
+
+    .preview {
+      width: 100%;
+      max-width: 100%;
+      cursor: zoom-in;
+    }
+  }
+
+  // CV timeline
+
+  .profile-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      gap: 1rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--blog-border);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    .tl-date {
+      padding-top: 0.1rem;
+      color: var(--global-text-color-light);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-title {
+      font-weight: 700;
+
+      a {
+        color: var(--global-text-color);
+
+        &:hover {
+          color: var(--global-theme-color);
+          text-decoration: none;
+        }
+      }
+    }
+
+    .tl-loc {
+      margin-left: 0.5rem;
+      color: var(--global-text-color-light);
+      font-size: 0.85rem;
+      font-weight: 400;
+    }
+
+    .tl-note {
+      color: var(--global-text-color-light);
+      font-size: 0.9rem;
+    }
+
+    &.profile-awards > li {
+      grid-template-columns: 6rem 1fr;
+      padding: 0.45rem 0;
+    }
+
+    .tl-award {
+      font-weight: 500;
+    }
+  }
+
+  // Skills
+
+  .profile-skills {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-name {
+      display: inline-block;
+      min-width: 11rem;
+      font-weight: 700;
+    }
+
+    .skill-chip {
+      display: inline-block;
+      margin: 0.15rem 0.3rem 0.15rem 0;
+      padding: 0.05rem 0.65rem;
+      font-size: 0.85rem;
+      background: var(--blog-soft-bg);
+      border: 1px solid var(--blog-border);
+      border-radius: 999px;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .profile-page .profile-timeline > li,
+  .profile-page .profile-timeline.profile-awards > li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}

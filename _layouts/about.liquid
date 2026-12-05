@@ -1,7 +1,16 @@
 ---
 layout: default
 ---
-<div class="post">
+{% assign show_news = false %}
+{% if page.announcements and page.announcements.enabled %}
+  {% assign show_news = true %}
+{% endif %}
+{% assign show_posts = false %}
+{% if page.latest_posts and page.latest_posts.enabled and site.posts.size > 0 %}
+  {% assign show_posts = true %}
+{% endif %}
+
+<div class="post profile-page">
   <header class="post-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
@@ -38,39 +47,81 @@ layout: default
       </div>
     {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+    <div class="clearfix">
+      {{ content }}
+
+      <!-- Contact links, right after the bio -->
+      {% if page.social %}
+        <div class="profile-contact">
+          <div class="contact-icons">{% include social.liquid %}</div>
+          {% if site.contact_note != blank %}
+            <div class="contact-note">{{ site.contact_note }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Sticky in-page navigation -->
+    <nav class="profile-nav" aria-label="Page sections">
+      {% if show_news -%}
+        <a href="#news">News</a>
+      {%- endif %}
+      {% if page.publications -%}
+        <a href="#research">Research</a>
+      {%- endif %}
+      {% if show_posts -%}
+        <a href="#posts">Blog</a>
+      {%- endif %}
+      {% if page.cv %}
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#honors">Honors</a>
+      {% endif %}
+      {% if site.data.socials.cv_pdf %}
+        <a class="profile-nav-cv" href="{{ site.data.socials.cv_pdf | relative_url }}" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-file-pdf"></i> CV
+        </a>
+      {% endif %}
+    </nav>
 
     <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
+    {% if show_news %}
+      <section id="news" class="profile-section">
+        <h2>News</h2>
+        {% include news.liquid limit=true %}
+      </section>
     {% endif %}
 
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
+    <!-- Selected research, grouped by release year (optionally preceded by papers marked selected={true}) -->
+    {% if page.publications %}
+      <section id="research" class="profile-section">
+        <h2>Selected Research</h2>
+        {% if page.selected_papers %}
+          <h3 class="pub-group">selected</h3>
+          {% include selected_papers.liquid %}
+        {% endif %}
+        <div class="publications">
+          {% bibliography %}
+        </div>
+      </section>
     {% endif %}
 
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
+    <!-- Latest blog posts -->
+    {% if show_posts %}
+      <section id="posts" class="profile-section">
+        <h2>Latest Posts</h2>
+        <div class="blog-home">
+          {% for post in site.posts limit: page.latest_posts.limit %}
+            {% include blog_entry.liquid post=post %}
+          {% endfor %}
+        </div>
+        <a class="profile-more" href="{{ '/blog/' | relative_url }}">All posts →</a>
+      </section>
     {% endif %}
 
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
+    <!-- Education, experience, honors and skills -->
+    {% if page.cv %}
+      {% include profile_cv.liquid %}
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
@@ -78,3 +129,31 @@ layout: default
     {% endif %}
   </article>
 </div>
+
+<script>
+  // keep the sticky section nav right below the fixed navbar, whose height differs on mobile
+  (function () {
+    const navbar = document.querySelector('nav.navbar');
+    if (!navbar) return;
+    const setNavbarHeight = () => document.documentElement.style.setProperty('--navbar-height', navbar.offsetHeight + 'px');
+    setNavbarHeight();
+    window.addEventListener('resize', setNavbarHeight);
+  })();
+
+  // highlight the section currently in view in the sticky navigation
+  (function () {
+    const links = Array.from(document.querySelectorAll('.profile-nav a[href^="#"]'));
+    const sections = links.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    if (!('IntersectionObserver' in window) || sections.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        });
+      },
+      { rootMargin: '-30% 0px -60% 0px' }
+    );
+    sections.forEach((section) => observer.observe(section));
+  })();
+</script>

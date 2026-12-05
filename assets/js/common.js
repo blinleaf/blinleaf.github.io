@@ -15,6 +15,12 @@ $(document).ready(function () {
     $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
     $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
   });
+  // switch between the shortened and the full author list of a publication
+  $(".authors-toggle").on("click keydown", function (event) {
+    if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    $(this).closest(".author").find(".authors-short, .authors-full").toggleClass("d-none");
+  });
   $("a").removeClass("waves-effect waves-light");
 
   // bootstrap-toc

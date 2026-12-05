@@ -1,0 +1,115 @@
+{% comment %}
+  Compact CV sections for the profile page, rendered from assets/json/resume.json.
+{% endcomment %}
+{% assign resume = site.data.resume %}
+
+{% if resume.education.size > 0 %}
+  <section id="education" class="profile-section">
+    <h2>Education</h2>
+    <ul class="profile-timeline">
+      {% for item in resume.education %}
+        {% assign start = item.startDate | split: '-' | join: '.' %}
+        {% assign end = item.endDate | split: '-' | join: '.' | default: 'Present' %}
+        <li>
+          <span class="tl-date">{{ start }} – {{ end }}</span>
+          <div class="tl-body">
+            <div class="tl-title">
+              {% if item.url -%}
+                <a href="{{ item.url }}">{{ item.institution }}</a>
+              {%- else -%}
+                {{- item.institution -}}
+              {%- endif %}
+              {% if item.location -%}
+                <span class="tl-loc">{{ item.location }}</span>
+              {%- endif %}
+            </div>
+            <div class="tl-sub">
+              {{ item.studyType -}}
+              {%- if item.area %} in {{ item.area }}{% endif %}
+            </div>
+            {% if item.courses.size > 0 %}
+              <div class="tl-note">{{ item.courses | join: ' · ' }}</div>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if resume.work.size > 0 %}
+  <section id="experience" class="profile-section">
+    <h2>Experience</h2>
+    <ul class="profile-timeline">
+      {% for item in resume.work %}
+        {% assign start = item.startDate | split: '-' | join: '.' %}
+        {% assign end = item.endDate | split: '-' | join: '.' | default: 'Present' %}
+        <li>
+          <span class="tl-date">{{ start }} – {{ end }}</span>
+          <div class="tl-body">
+            <div class="tl-title">
+              {% if item.url -%}
+                <a href="{{ item.url }}">{{ item.name }}</a>
+              {%- else -%}
+                {{- item.name -}}
+              {%- endif %}
+              {% if item.location -%}
+                <span class="tl-loc">{{ item.location }}</span>
+              {%- endif %}
+            </div>
+            <div class="tl-sub">{{ item.position }}</div>
+            {% if item.summary != blank %}
+              <div class="tl-note">{{ item.summary }}</div>
+            {% endif %}
+            {% for highlight in item.highlights %}
+              <div class="tl-note">{{ highlight }}</div>
+            {% endfor %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if resume.awards.size > 0 %}
+  <section id="honors" class="profile-section">
+    <h2>Honors &amp; Awards</h2>
+    <ul class="profile-timeline profile-awards">
+      {% for item in resume.awards %}
+        <li>
+          <span class="tl-date">{{ item.date | split: '-' | join: '.' }}</span>
+          <div class="tl-body">
+            <span class="tl-award">{{ item.title }}</span>
+            {% if item.awarder -%}
+              <span class="tl-loc">{{ item.awarder }}</span>
+            {%- endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if resume.skills.size > 0 or resume.languages.size > 0 %}
+  <section id="skills" class="profile-section">
+    <h2>Skills</h2>
+    <ul class="profile-skills">
+      {% for item in resume.skills %}
+        <li>
+          <span class="skill-name">{{ item.name }}</span>
+          {% for keyword in item.keywords -%}
+            <span class="skill-chip">{{ keyword }}</span>
+          {%- endfor %}
+        </li>
+      {% endfor %}
+      {% if resume.languages.size > 0 %}
+        <li>
+          <span class="skill-name">Languages</span>
+          {% for item in resume.languages -%}
+            <span class="skill-chip">{{ item.language }} ({{ item.fluency }})</span>
+          {%- endfor %}
+        </li>
+      {% endif %}
+    </ul>
+  </section>
+{% endif %}

@@ -2,7 +2,7 @@
 ---
 <div class="row">
   {% if site.enable_publication_thumbnails %}
-    <div class="col col-sm-2 abbr">
+    <div class="col col-sm-3 abbr">
       {%- if entry.abbr -%}
         {%- if site.data.venues[entry.abbr] -%}
           {% assign venue_style = null %}
@@ -46,96 +46,91 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-9{% else %}col-sm-10{% endif %}">
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->
     <div class="author">
-      {% assign author_array_size = entry.author_array | size %}
-
-      {% assign author_array_limit = author_array_size %}
-      {% if site.max_author_limit and author_array_size > site.max_author_limit %}
-        {% assign author_array_limit = site.max_author_limit %}
-      {% endif %}
-
-      {%- for author in entry.author_array limit: author_array_limit -%}
-        {% assign author_is_self = false %}
+      {%- comment -%}
+        Long author lists are shortened so that I always stay visible:
+        - I am among the first three authors: everyone up to me, then "et al."
+        - otherwise: the first author, "…", me, then "et al."
+        All co-first authors (the leading run of authors marked *) are always shown.
+        Clicking "…" or "et al." shows the full list. Lists up to site.max_author_limit authors are shown in full.
+      {%- endcomment -%}
+      {%- assign author_array_size = entry.author_array | size -%}
+      {%- assign self_index = 0 -%}
+      {%- for author in entry.author_array -%}
         {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
-        {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
-        {% if site.scholar.last_name contains author_last_name %}
-          {% if site.scholar.first_name contains author.first %}
-            {% assign author_is_self = true %}
-          {% endif %}
+        {%- if site.scholar.last_name contains author_last_name and site.scholar.first_name contains author.first -%}
+          {%- assign self_index = forloop.index -%}
         {%- endif -%}
-        {% assign coauthor_url = null %}
-        {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
-        {% if site.data.coauthors[clean_last_name] %}
-          {%- for coauthor in site.data.coauthors[clean_last_name] -%}
-            {% if coauthor.firstname contains author.first %}
-              {%- assign coauthor_url = coauthor.url -%}
-              {% break %}
+      {%- endfor -%}
+
+      {%- capture authors_full -%}
+        {%- for author in entry.author_array -%}
+          {%- unless forloop.first -%}
+            {%- if forloop.last and forloop.length > 2 -%}
+              {{- ', and ' -}}
+            {%- elsif forloop.last -%}
+              {{- ' and ' -}}
+            {%- else -%}
+              {{- ', ' -}}
             {%- endif -%}
-          {% endfor %}
-        {%- endif -%}
-
-        {%- if forloop.length > 1 -%}
-          {% if forloop.first == false -%}
-            {%- if forloop.length > 2 %}, {% elsif forloop.length == 2 %}  {% endif %}
-          {%- endif %}
-          {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
-        {% endif %}
-        {%- if author_is_self -%}
-          <em>
-            {{- author.first }}
-            {{ author_last_html -}}
-          </em>
-        {%- else -%}
-          {%- if coauthor_url -%}
-            <a href="{{ coauthor_url }}">
-              {{- author.first }}
-              {{ author_last_html -}}
-            </a>
-          {%- else -%}
-            {{- author.first }}
-            {{ author_last_html -}}
-          {% endif %}
-        {%- endif -%}
-      {% endfor %}
-      {%- assign more_authors = author_array_size | minus: author_array_limit -%}
-
-      {%- assign more_authors_hide = more_authors | append: ' more author' -%}
-      {% if more_authors > 0 %}
-        {%- if more_authors > 1 -%}
-          {% assign more_authors_hide = more_authors_hide | append: 's' %}
-        {%- endif -%}
-        {% assign more_authors_show = '' %}
-        {%- for author in entry.author_array offset: author_array_limit -%}
-          {% assign more_authors_show = more_authors_show | append: author.first | append: ' ' | append: author.last %}
-          {% unless forloop.last %}
-            {% assign more_authors_show = more_authors_show | append: ', ' %}
-          {% endunless %}
+          {%- endunless -%}
+          {%- include bib_author_name.liquid author=author -%}
         {%- endfor -%}
-        {%- assign more_authors_show = more_authors_show | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
-        , and
-        <span
-          class="more-authors"
-          title="click to view {{ more_authors_hide }}"
-          onclick="
-              var element = $(this);
-              element.attr('title', '');
-              var more_authors_text = element.text() == '{{ more_authors_hide }}' ? '{{ more_authors_show }}' : '{{ more_authors_hide }}';
-              var cursorPosition = 0;
-              var textAdder = setInterval(function(){
-                element.html(more_authors_text.substring(0, cursorPosition + 1));
-                if (++cursorPosition == more_authors_text.length){
-                  clearInterval(textAdder);
-                }
-            }, '{{ site.more_authors_animation_delay }}');
-          "
-        >
-          {{- more_authors_hide -}}
+      {%- endcapture -%}
+
+      {%- if site.max_author_limit == null or author_array_size <= site.max_author_limit -%}
+        {{ authors_full }}
+      {%- else -%}
+        {%- if self_index > 0 and self_index <= 3 -%}
+          {%- assign lead_end = self_index -%}
+        {%- elsif self_index == 0 -%}
+          {%- assign lead_end = 3 -%}
+        {%- else -%}
+          {%- assign lead_end = 1 -%}
+        {%- endif -%}
+        {%- assign cofirst_end = 0 -%}
+        {%- for author in entry.author_array -%}
+          {%- if author.last contains '*' and cofirst_end == forloop.index0 -%}
+            {%- assign cofirst_end = forloop.index -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if cofirst_end > lead_end -%}
+          {%- assign lead_end = cofirst_end -%}
+        {%- endif -%}
+        {%- assign shown_end = lead_end -%}
+        {%- if self_index > lead_end -%}
+          {%- assign shown_end = self_index -%}
+        {%- endif -%}
+        <span class="authors-short">
+          {%- for author in entry.author_array limit: lead_end -%}
+            {%- unless forloop.first -%}{{- ', ' -}}{%- endunless -%}
+            {%- include bib_author_name.liquid author=author -%}
+          {%- endfor -%}
+          {%- if self_index > lead_end -%}
+            {%- assign gap_start = lead_end | plus: 1 -%}
+            {%- if self_index > gap_start -%}
+              {{- ', ' -}}
+              <a class="authors-toggle authors-gap" role="button" tabindex="0" title="show all {{ author_array_size }} authors">…</a>
+            {%- endif -%}
+            {{- ', ' -}}
+            {%- assign self_array_index = self_index | minus: 1 -%}
+            {%- assign self_author = entry.author_array[self_array_index] -%}
+            {%- include bib_author_name.liquid author=self_author -%}
+          {%- endif -%}
+          {%- if shown_end < author_array_size -%}
+            {{- ', ' -}}
+            <a class="authors-toggle" role="button" tabindex="0" title="show all {{ author_array_size }} authors">et al.</a>
+          {%- endif -%}
         </span>
-      {% endif %}
+        <span class="authors-full d-none">
+          {{- authors_full }}
+          <a class="authors-toggle authors-less" role="button" tabindex="0" title="show fewer authors">(less)</a>
+        </span>
+      {%- endif -%}
       {% if entry.annotation %}
         <i
           class="fa-solid fa-circle-info ml-1"

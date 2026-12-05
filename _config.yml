@@ -6,15 +6,13 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Bin Wang
 middle_name:
 last_name: (王彬)
-contact_note: >
-  You can even add a little note about which of these is the best way to reach you.
+contact_note: # optional line under the contact icons on the profile page
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+  Bin Wang (王彬) is a Ph.D. student in Computer Science at Zhejiang University and Shanghai AI Lab, working on embodied AI and 3D computer vision.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-  Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: Bin Wang, 王彬, embodied AI, 3D computer vision, robotics, Zhejiang University, Shanghai AI Lab # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -63,9 +61,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: https://blinleaf.github.io/assets/img/photo.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -86,8 +84,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: al-folio # blog_name will be displayed in your blog page
-blog_description: a simple whitespace theme for academics
+blog_name: 👋 Welcome to my blog # blog_name will be displayed in your blog page
+blog_description: Notes on research, code, and life.
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -96,7 +94,7 @@ pagination:
   enabled: true
 
 related_blog_posts:
-  enabled: true
+  enabled: false
   max_related: 5
 
 # Giscus comments (RECOMMENDED)
@@ -222,6 +220,13 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: ""
+      type: posts
+    values:
+      citation: true # "Citation" block at the end of each post
+      toc:
+        beginning: true # collapsible "Table of Contents" box at the top of each post
 
 sass:
   style: compressed
@@ -256,16 +261,16 @@ jekyll-archives:
   books:
     enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
 
-display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
-display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
+display_tags: [] # these tags will be displayed on the front page of your blog
+display_categories: [] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Einstein]
-  first_name: [Albert, A.]
+  last_name: [Wang]
+  first_name: [Bin, B.]
 
   style: apa
   locale: en
@@ -285,8 +290,12 @@ scholar:
   details_link: Details
 
   query: "@*"
-  group_by: year
+  # group and order papers by when they were first released (release_year / release_date in papers.bib),
+  # not by the venue year
+  group_by: release_year
   group_order: descending
+  sort_by: release_date
+  order: descending
 
 # Display different badges withs stats for your publications
 # Customize badge behavior in _layouts/bib.liquid
@@ -294,7 +303,7 @@ enable_publication_badges:
   altmetric: true # Altmetric badge (Customization options: https://badge-docs.altmetric.com/index.html)
   dimensions: true # Dimensions badge (Customization options: https://badge.dimensions.ai/)
   google_scholar: true # Google Scholar badge (https://scholar.google.com/intl/en/scholar/citations.html)
-  inspirehep: true # Inspire HEP badge (https://help.inspirehep.net/knowledge-base/citation-metrics/)
+  inspirehep: false # Inspire HEP badge (https://help.inspirehep.net/knowledge-base/citation-metrics/)
 
 # Filter out certain bibtex entry keywords used internally from the bib output
 filtered_bibtex_keywords:
@@ -316,6 +325,8 @@ filtered_bibtex_keywords:
     pdf,
     poster,
     preview,
+    release_date,
+    release_year,
     selected,
     slides,
     supp,
@@ -323,9 +334,8 @@ filtered_bibtex_keywords:
     website,
   ]
 
-# Maximum number of authors to be shown for each publication (more authors are visible on click)
-max_author_limit: 3 # leave blank to always show all authors
-more_authors_animation_delay: 10 # more authors are revealed on click using animation; smaller delay means faster animation
+# Maximum number of authors shown in full for each publication (see the author block in _layouts/bib.liquid)
+max_author_limit: 4 # longer author lists are shortened with "…" / "et al." around my name (full list on click); leave blank to always show all authors
 
 # Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.
 enable_publication_thumbnails: true
@@ -631,13 +641,11 @@ jekyll_get_json:
 
 jsonresume:
   - basics
-  - work
   - education
+  - work
   - publications
   - projects
-  - volunteer
   - awards
-  - certificates
   - skills
   - languages
   - interests

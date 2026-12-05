@@ -1,0 +1,35 @@
+{%- comment -%}
+  Renders one publication author: highlights me, links known coauthors, and turns marks such as * into superscripts.
+  Usage: {% include bib_author_name.liquid author=author %}
+{%- endcomment -%}
+{%- assign bib_author = include.author -%}
+{%- assign bib_author_last = bib_author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+{%- assign bib_author_last_html = bib_author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+{%- assign bib_author_is_self = false -%}
+{%- if site.scholar.last_name contains bib_author_last and site.scholar.first_name contains bib_author.first -%}
+  {%- assign bib_author_is_self = true -%}
+{%- endif -%}
+{%- assign bib_coauthor_url = null -%}
+{%- assign bib_clean_last = bib_author_last | downcase | remove_accents -%}
+{%- if site.data.coauthors[bib_clean_last] -%}
+  {%- for coauthor in site.data.coauthors[bib_clean_last] -%}
+    {%- if coauthor.firstname contains bib_author.first -%}
+      {%- assign bib_coauthor_url = coauthor.url -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if bib_author_is_self -%}
+  <em>
+    {{- bib_author.first }}
+    {{ bib_author_last_html -}}
+  </em>
+{%- elsif bib_coauthor_url -%}
+  <a href="{{ bib_coauthor_url }}">
+    {{- bib_author.first }}
+    {{ bib_author_last_html -}}
+  </a>
+{%- else -%}
+  {{ bib_author.first }}
+  {{ bib_author_last_html }}
+{%- endif -%}

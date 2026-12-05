@@ -250,7 +250,8 @@ ul.task-list input[type="checkbox"] {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
-  opacity: 0.95;
+  // fully opaque so content does not show through above the profile page's sticky section nav
+  opacity: 1;
 }
 
 .navbar .dropdown-menu,
@@ -790,12 +791,13 @@ footer.sticky-bottom {
           }
         }
 
-        > em {
+        em {
           border-bottom: 1px solid;
           font-style: normal;
         }
 
-        > span.more-authors {
+        // "…" / "et al." / "(less)" switch between the short and the full author list
+        a.authors-toggle {
           color: var(--global-text-color-light);
           border-bottom: 1px dashed var(--global-text-color-light);
           cursor: pointer;
@@ -803,6 +805,17 @@ footer.sticky-bottom {
           &:hover {
             color: var(--global-text-color);
             border-bottom: 1px dashed var(--global-text-color);
+          }
+
+          &.authors-less {
+            margin-left: 0.25rem;
+            font-size: 0.85em;
+          }
+
+          // the ellipsis is a single narrow glyph: pad it and keep it off the following comma
+          &.authors-gap {
+            padding: 0 0.12em;
+            margin-right: 0.18em;
           }
         }
       }
@@ -926,6 +939,8 @@ pre {
     border-radius: 0;
     margin-bottom: 0;
     padding: 0;
+    // keep line breaks: the inline `code` rule below sets white-space: normal
+    white-space: pre;
   }
 }
 
@@ -979,7 +994,8 @@ progress {
   position: fixed;
   left: 0;
   top: 56px;
-  z-index: 10;
+  // above the fixed navbar (1030) and the profile page's sticky section nav, which would otherwise cover the bar
+  z-index: 1031;
 
   /* Dimensions */
   width: 100%;
@@ -1018,6 +1034,7 @@ progress::-moz-progress-bar {
   position: fixed;
   top: 56px;
   left: 0;
+  z-index: 1031;
   height: 5px;
   display: block;
 }

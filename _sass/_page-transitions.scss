@@ -1,0 +1,29 @@
+/*******************************************************************************
+ * Smoother switching between pages
+ ******************************************************************************/
+
+// reserve the scrollbar's space so pages with and without a scrollbar line up
+html {
+  scrollbar-gutter: stable;
+}
+
+// cross-fade between pages of the site; browsers without support navigate as before
+@view-transition {
+  navigation: auto;
+}
+
+// the navbar is the same on every page, so it stays still while the content fades
+#navbar {
+  view-transition-name: site-navbar;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
