@@ -12,7 +12,10 @@
         {% assign end = item.endDate | split: '-' | join: '.' | default: 'Present' %}
         <li>
           <span class="tl-date">{{ start }} – {{ end }}</span>
-          <div class="tl-body">
+          <div class="tl-body{% if item.logo %} has-logo{% endif %}">
+            {% if item.logo -%}
+              <img class="tl-logo" src="{{ item.logo | relative_url }}" alt="{{ item.institution }} logo" loading="lazy">
+            {%- endif %}
             <div class="tl-title">
               {% if item.url -%}
                 <a href="{{ item.url }}">{{ item.institution }}</a>
@@ -46,7 +49,10 @@
         {% assign end = item.endDate | split: '-' | join: '.' | default: 'Present' %}
         <li>
           <span class="tl-date">{{ start }} – {{ end }}</span>
-          <div class="tl-body">
+          <div class="tl-body{% if item.logo %} has-logo{% endif %}">
+            {% if item.logo -%}
+              <img class="tl-logo" src="{{ item.logo | relative_url }}" alt="{{ item.name }} logo" loading="lazy">
+            {%- endif %}
             <div class="tl-title">
               {% if item.url -%}
                 <a href="{{ item.url }}">{{ item.name }}</a>

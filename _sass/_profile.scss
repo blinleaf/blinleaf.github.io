@@ -197,6 +197,22 @@ html {
       font-variant-numeric: tabular-nums;
     }
 
+    .tl-body.has-logo {
+      position: relative;
+      padding-right: 4.4rem;
+    }
+
+    .tl-logo {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: 3.5rem;
+      height: 2.9rem;
+      object-fit: contain;
+      object-position: right center;
+      transform: translateY(-50%);
+    }
+
     .tl-title {
       font-weight: 700;
 
@@ -259,6 +275,11 @@ html {
       border-radius: 999px;
     }
   }
+}
+
+// logos have transparent backgrounds and dark marks: brighten them in dark mode, keeping their colours
+html[data-theme="dark"] .profile-page .profile-timeline .tl-logo {
+  filter: brightness(1.9);
 }
 
 @media (max-width: 576px) {
