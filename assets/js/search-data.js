@@ -41,4 +41,15 @@ ninja.data = [{
     window.location.href = "/#yang2026instructvla";
   },
 },
-];
+{id: "post-measure-twice-grasp-once",
+      
+        title: "Measure Twice, Grasp Once",
+      
+      description: "VLAs need to understand 3D space explicitly, and to act on that understanding. SpaVLA&#39;s VLM measures the 3D scene and states what to manipulate before the action expert acts. With the demo video, ManiSpatial-565K, SimplerEnv-Spatial and real-robot results. research",
+      section: "Blog",
+      handler: () => {
+        
+          window.location.href = "/blog/2026/spavla/";
+        
+      },
+    },];
