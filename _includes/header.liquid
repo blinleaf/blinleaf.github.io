@@ -5,7 +5,9 @@
       {% comment %} the name stays in the navbar on every page (including home) so switching pages does not shift the navbar {% endcomment %}
       {% unless site.enable_navbar_social and page.permalink == '/' %}
         <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
-          {% if site.title == 'blank' %}
+          {% if site.navbar_title %}
+            <span class="font-weight-bold">{{- site.navbar_title -}}</span>
+          {% elsif site.title == 'blank' %}
             {% if site.first_name %}
               <span class="font-weight-bold">
                 {{- site.first_name -}}

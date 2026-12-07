@@ -6,10 +6,17 @@ layout: default
 {% assign categories = page.categories | join: '' %}
 {% assign url_beginning = page.url | slice: 0, 6 %}
 {% assign blog_style = false %}
+{% assign side_toc = false %}
 {% if page.collection == 'posts' %}
   {% assign blog_style = true %}
   {% capture blog_author %}{{ site.scholar.first_name | first }} {{ site.scholar.last_name | first }}{% endcapture %}
-  {% assign read_time = content | number_of_words: 'auto' | divided_by: 180 | plus: 1 %}
+  {% assign read_time = content | strip_html | number_of_words: 'auto' | divided_by: 180 | plus: 1 %}
+  {% if page.toc %}
+    {% capture toc_html %}{% toc %}{% endcapture %}
+    {% if page.toc.sidebar and toc_html contains '<li' %}
+      {% assign side_toc = true %}
+    {% endif %}
+  {% endif %}
 {% endif %}
 
 {% if page._styles %}
@@ -19,7 +26,17 @@ layout: default
   </style>
 {% endif %}
 
-<div class="post{% if blog_style %} blog-post{% endif %}">
+<div class="post{% if blog_style %} blog-post{% endif %}{% if side_toc %} has-side-toc{% endif %}">
+  {% if side_toc %}
+    <!-- toc: sidebar: on wide screens the contents stay in the left margin (_blog.scss, assets/js/blog_toc.js);
+         narrower screens show the collapsible box below instead -->
+    <aside class="post-toc-side">
+      <nav aria-label="Contents">
+        <div class="label">Contents</div>
+        {{ toc_html }}
+      </nav>
+    </aside>
+  {% endif %}
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
     {% if blog_style %}
@@ -75,8 +92,7 @@ layout: default
   </header>
 
   <article class="post-content">
-    {% if blog_style and page.toc and page.toc.sidebar == null %}
-      {% capture toc_html %}{% toc %}{% endcapture %}
+    {% if blog_style and page.toc %}
       {% if toc_html contains '<li' %}
         <div class="post-toc">
           <details>
@@ -150,3 +166,6 @@ layout: default
     {% include giscus.liquid %}
   {% endif %}
 </div>
+{% if side_toc %}
+  <script defer src="{{ '/assets/js/blog_toc.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}

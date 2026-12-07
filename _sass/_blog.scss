@@ -103,7 +103,8 @@ $tab-title-size: 2.5rem;
 // Single post
 
 .post.blog-post {
-  max-width: $blog-width;
+  --post-width: #{$blog-width}; // a post can widen its column (front matter _styles)
+  max-width: var(--post-width);
   margin: 0 auto;
 
   .post-header {
@@ -317,6 +318,99 @@ $tab-title-size: 2.5rem;
         text-transform: uppercase;
       }
     }
+  }
+}
+
+// Side table of contents (front matter "toc: sidebar: left"): on screens wide enough, the contents stay in the
+// left margin next to the post column while the page scrolls, with the section being read marked
+// (assets/js/blog_toc.js); narrower screens keep the collapsible box at the top of the post instead.
+
+$side-toc-gap: 40px;
+
+.post-toc-side {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .post.blog-post.has-side-toc {
+    position: relative;
+
+    .post-toc {
+      display: none;
+    }
+
+    .post-toc-side {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: calc(100% + #{$side-toc-gap});
+      width: min(200px, calc((100vw - var(--post-width)) / 2 - #{$side-toc-gap} - 16px));
+    }
+  }
+}
+
+.post-toc-side nav {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  font-size: 14px;
+  line-height: 1.35;
+
+  .label {
+    margin: 0 0 10px;
+    color: var(--global-text-color-light);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 5px 0 5px 12px;
+    color: var(--global-text-color-light);
+    border-left: 2px solid var(--blog-border);
+    transition:
+      color 0.15s,
+      border-color 0.15s;
+
+    &:hover {
+      color: var(--global-text-color);
+      text-decoration: none;
+    }
+  }
+
+  li ul a {
+    padding: 3px 0 3px 24px;
+    font-size: 13px;
+  }
+
+  li.open > a {
+    color: var(--global-text-color);
+  }
+
+  a.current {
+    color: var(--global-text-color);
+    font-weight: 700;
+    border-left-color: var(--global-text-color);
+  }
+
+  // with the script, only the subsections of the section being read are listed
+  &.js li ul {
+    display: none;
+  }
+
+  &.js li.open > ul {
+    display: block;
   }
 }
 

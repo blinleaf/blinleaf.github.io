@@ -5,7 +5,7 @@
 {% assign info_post = include.post %}
 
 {% if info_post.external_source == blank %}
-  {% assign read_time = info_post.content | number_of_words: 'auto' | divided_by: 180 | plus: 1 %}
+  {% assign read_time = info_post.content | strip_html | number_of_words: 'auto' | divided_by: 180 | plus: 1 %}
 {% else %}
   {% assign read_time = info_post.feed_content | strip_html | number_of_words: 'auto' | divided_by: 180 | plus: 1 %}
 {% endif %}

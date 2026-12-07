@@ -3,6 +3,7 @@
 # -----------------------------------------------------------------------------
 
 title: blank # the website title (if blank, full name will be used instead)
+navbar_title: "icea's blog"
 first_name: Bin Wang
 middle_name:
 last_name: (王彬)
