@@ -15,7 +15,7 @@ PAGES = [
     ("home", "README", "Overview", "文档首页"),
     ("start", "TUTORIAL", "Quickstart", "快速上手"),
     ("model", "model/README", "Model setup", "模型配置"),
-    ("graph", "scene_graph_pipeline/README", "Scene graphs", "场景图生成"),
+    ("graph", "scene_graph_pipeline/README", "4D scene graphs", "4D 场景图"),
     ("deps", "scene_graph_pipeline/patches/README", "GPU dependencies", "GPU 依赖"),
     ("qa", "annotation_pipeline/README", "Annotation & export", "标注与导出"),
     ("benchmark", "README", "SimplerEnv-Spatial", "SimplerEnv-Spatial"),
@@ -30,7 +30,7 @@ MENU = [
     ("benchmark-policy", "Your policy", "接入自己的策略"),
     ("model-evaluation", "SpaVLA example", "SpaVLA 评测示例"),
     (None, "ManiSpatial-565K", "ManiSpatial-565K"),
-    ("graph", "Scene graphs", "场景图生成"), ("deps", "GPU dependencies", "GPU 依赖"),
+    ("graph", "4D scene graphs", "4D 场景图"), ("deps", "GPU dependencies", "GPU 依赖"),
     ("qa", "Spatial QA", "空间问答标注"), ("qa-export", "LeRobot export", "LeRobot 导出"),
     (None, "Reference", "参考资料"),
     ("start-problems", "Troubleshooting", "常见问题"), ("files", "Reference files", "配套文件"),
@@ -174,7 +174,7 @@ def render(root, benchmark):
             doc.find("p").append(" ")
             doc.find("p").append(repo)
         if topic in ("model", "graph", "qa"):
-            first.string = dict(model=("SpaVLA model", "SpaVLA 模型"), graph=("Scene graphs", "场景图生成"), qa=("Spatial QA and LeRobot export", "空间问答与 LeRobot 导出"))[topic][lang == "zh"]
+            first.string = dict(model=("SpaVLA model", "SpaVLA 模型"), graph=("4D scene graphs", "4D 场景图"), qa=("Spatial QA and LeRobot export", "空间问答与 LeRobot 导出"))[topic][lang == "zh"]
         if topic == "home":
             title = doc.find("h2").extract()
             body = (overview + f'<details class="background" id="{slug}-part1">'

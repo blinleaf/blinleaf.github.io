@@ -23,14 +23,14 @@
 <a class="github" title="GitHub" href="https://github.com/blinleaf/SpaVLA" target="_blank" rel="noopener">GitHub</a>
 <a class="language" href="#zh-home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20Z"/></svg><span>中文</span></a>
 </div></div></header>
-<div class="shell"><aside id="sidebar"><nav lang="zh" aria-label="文档目录"><a href="#zh-home">文档首页</a><a href="#zh-start">快速上手</a><a href="#zh-start-downloads">资源下载</a><hr><a href="#zh-model">安装与配置</a><a href="#zh-model-inference">模型推理</a><a href="#zh-model-training">模型微调</a><hr><a href="#zh-benchmark">SimplerEnv-Spatial</a><a href="#zh-benchmark-policy">接入自己的策略</a><a href="#zh-model-evaluation">SpaVLA 评测示例</a><hr><a href="#zh-graph">场景图生成</a><a href="#zh-deps">GPU 依赖</a><a href="#zh-qa">空间问答标注</a><a href="#zh-qa-export">LeRobot 导出</a><hr><a href="#zh-start-problems">常见问题</a><a href="#zh-files">配套文件</a></nav><nav lang="en" aria-label="Documentation"><a href="#en-home">Overview</a><a href="#en-start">Quickstart</a><a href="#en-start-downloads">Downloads</a><hr><a href="#en-model">Installation</a><a href="#en-model-inference">Inference</a><a href="#en-model-training">Fine-tuning</a><hr><a href="#en-benchmark">SimplerEnv-Spatial</a><a href="#en-benchmark-policy">Your policy</a><a href="#en-model-evaluation">SpaVLA example</a><hr><a href="#en-graph">Scene graphs</a><a href="#en-deps">GPU dependencies</a><a href="#en-qa">Spatial QA</a><a href="#en-qa-export">LeRobot export</a><hr><a href="#en-start-problems">Troubleshooting</a><a href="#en-files">Reference files</a></nav></aside>
+<div class="shell"><aside id="sidebar"><nav lang="zh" aria-label="文档目录"><a href="#zh-home">文档首页</a><a href="#zh-start">快速上手</a><a href="#zh-start-downloads">资源下载</a><hr><a href="#zh-model">安装与配置</a><a href="#zh-model-inference">模型推理</a><a href="#zh-model-training">模型微调</a><hr><a href="#zh-benchmark">SimplerEnv-Spatial</a><a href="#zh-benchmark-policy">接入自己的策略</a><a href="#zh-model-evaluation">SpaVLA 评测示例</a><hr><a href="#zh-graph">4D 场景图</a><a href="#zh-deps">GPU 依赖</a><a href="#zh-qa">空间问答标注</a><a href="#zh-qa-export">LeRobot 导出</a><hr><a href="#zh-start-problems">常见问题</a><a href="#zh-files">配套文件</a></nav><nav lang="en" aria-label="Documentation"><a href="#en-home">Overview</a><a href="#en-start">Quickstart</a><a href="#en-start-downloads">Downloads</a><hr><a href="#en-model">Installation</a><a href="#en-model-inference">Inference</a><a href="#en-model-training">Fine-tuning</a><hr><a href="#en-benchmark">SimplerEnv-Spatial</a><a href="#en-benchmark-policy">Your policy</a><a href="#en-model-evaluation">SpaVLA example</a><hr><a href="#en-graph">4D scene graphs</a><a href="#en-deps">GPU dependencies</a><a href="#en-qa">Spatial QA</a><a href="#en-qa-export">LeRobot export</a><hr><a href="#en-start-problems">Troubleshooting</a><a href="#en-files">Reference files</a></nav></aside>
 <button class="backdrop" tabindex="-1" aria-label="Close menu" hidden></button>
 <main tabindex="-1"><article lang="zh" id="zh-home">
     <h1>SpaVLA 文档</h1>
     <p class="lead">SpaVLA 从 RGB 图像中理解三维空间，将语言指令转化为机器人动作。</p>
     <h2 id="zh-home-guides">运行 SpaVLA</h2>
     <p>首次使用请先<a href="#zh-start">准备文件和环境</a>，然后在项目根目录运行对应命令。</p>
-    <div class="link-list"><div class="task"><a href="#zh-model-inference"><span>单图推理</span>目标物体和四步动作</a><code>bash run.sh demo</code></div><div class="task"><a href="#zh-model-training"><span>在 ManiSpatial-565K 上微调</span>训练日志和微调后的策略权重</a><code>bash run.sh train</code></div><div class="task"><a href="#zh-model-evaluation"><span>在 SimplerEnv-Spatial 上评测</span>20 个任务、1,440 次试验的成功率</a><code>bash run.sh eval</code></div><div class="task"><a href="#zh-graph-quick"><span>生成场景图</span>场景图、实例掩码和校验报告</a><code>bash run.sh graph</code></div></div>
+    <div class="link-list"><div class="task"><a href="#zh-model-inference"><span>单图推理</span>目标物体和四步动作</a><code>bash run.sh demo</code></div><div class="task"><a href="#zh-model-training"><span>在 ManiSpatial-565K 上微调</span>训练日志和微调后的策略权重</a><code>bash run.sh train</code></div><div class="task"><a href="#zh-model-evaluation"><span>在 SimplerEnv-Spatial 上评测</span>20 个任务、1,440 次试验的成功率</a><code>bash run.sh eval</code></div><div class="task"><a href="#zh-graph-quick"><span>从机器人操作视频构建 4D 场景图</span>三维物体轨迹、实例掩码和校验报告</a><code>bash run.sh graph</code></div></div>
     <p class="sources continue">
       <a href="#zh-benchmark">接入自己的策略</a>
       <a href="#zh-qa">从场景图生成空间问答</a>
@@ -132,7 +132,7 @@ ManiSpatial-565K ─────────────────────
 <td><code>bash run.sh eval</code></td>
 </tr>
 <tr>
-<td><a href="#zh-start-bridge">生成场景图</a></td>
+<td><a href="#zh-start-bridge">从机器人操作视频构建 4D 场景图</a></td>
 <td>Bridge v3.0 和<a href="#zh-graph-services">场景图服务</a></td>
 <td><code>bash run.sh graph</code></td>
 </tr>
@@ -197,7 +197,7 @@ bash run.sh train
 </code></pre>
 <p>看到 <code>20 tasks checked</code> 后，继续<a href="#zh-model-sim-check">运行 60 条轨迹或完整评测</a>。</p>
 
-<h2 id="zh-start-bridge">用 Bridge 生成场景图</h2>
+<h2 id="zh-start-bridge">从机器人操作视频构建 4D 场景图</h2>
 <p>建图教程使用 Bridge 原始轨迹 1，共 45 帧，任务为堆叠积木。它在导出的子集中编号为 0。先下载该子集并查看对应标注。</p>
 <pre><code class="language-bash">source ./paths.local.sh
 hf download binwang02/ManiSpatial-565K --repo-type dataset \
@@ -419,10 +419,10 @@ bash "$SIMPLER_ROOT/run.sh" setup
 </tbody>
 </table></div>
 <p><a href="#zh-files-model-qwen3-vl-qwen-vl-finetune-scripts-prepare_google_action_table-py">Google Robot 解码器</a> 根据训练和推理分位数把 BF16 预测转换为控制器动作。六个位姿分量先按训练范围还原并舍入到 FP32，再转换到控制器范围。夹爪开合值直接按推理范围解码。</p>
-</article><article lang="zh" id="zh-graph"><h1>场景图生成</h1>
+</article><article lang="zh" id="zh-graph"><h1>4D 场景图</h1>
 
 
-<p>场景图记录演示中物体的运动、夹爪的交互对象和距离变化。可以用随附的物体清单处理 ManiSpatial-565K 的第一条 Bridge 演示，也可以提供自己的录制与物体清单。</p>
+<p>4D 场景图记录物体在三维空间中的运动，以及夹爪何时与哪些物体交互。可以用随附的物体清单处理 ManiSpatial-565K 的第一条 Bridge 演示，也可以提供自己的录制与物体清单。</p>
 
 <h2 id="zh-graph-quick">一键生成 Bridge 轨迹 1 的场景图</h2>
 <p>下载 <a href="#zh-start-downloads">ManiSpatial-565K v3.0</a> 的 Bridge 子集。使用默认配置时，启动器会在首次运行时提取原始轨迹 1。首次使用先完成<a href="#zh-graph-inspect">环境安装</a>、<a href="#zh-graph-services">权重下载</a>和 <a href="#zh-deps">GPU 依赖配置</a>。包内附有<a href="#zh-files-scene_graph_pipeline-examples-bridge-json">轨迹 1 的物体清单</a>。在仓库根目录运行下方命令。</p>
@@ -826,7 +826,7 @@ class Policy:
     <p class="lead">SpaVLA uses 3D spatial understanding to turn RGB images and language instructions into robot actions.</p>
     <h2 id="en-home-guides">Run SpaVLA</h2>
     <p>First time here? <a href="#en-start">Set up the files and environment</a>, then run a command from the project root.</p>
-    <div class="link-list"><div class="task"><a href="#en-model-inference"><span>Predict on a frame</span>Target object and four 7D actions</a><code>bash run.sh demo</code></div><div class="task"><a href="#en-model-training"><span>Fine-tune on ManiSpatial-565K</span>Training logs and fine-tuned checkpoints</a><code>bash run.sh train</code></div><div class="task"><a href="#en-model-evaluation"><span>Evaluate on SimplerEnv-Spatial</span>Success rates across 20 tasks and 1,440 episodes</a><code>bash run.sh eval</code></div><div class="task"><a href="#en-graph-quick"><span>Build a scene graph</span>A graph, instance masks and a validation report</a><code>bash run.sh graph</code></div></div>
+    <div class="link-list"><div class="task"><a href="#en-model-inference"><span>Predict on a frame</span>Target object and four 7D actions</a><code>bash run.sh demo</code></div><div class="task"><a href="#en-model-training"><span>Fine-tune on ManiSpatial-565K</span>Training logs and fine-tuned checkpoints</a><code>bash run.sh train</code></div><div class="task"><a href="#en-model-evaluation"><span>Evaluate on SimplerEnv-Spatial</span>Success rates across 20 tasks and 1,440 episodes</a><code>bash run.sh eval</code></div><div class="task"><a href="#en-graph-quick"><span>Build a 4D scene graph from a robotic video</span>3D object tracks, instance masks and a validation report</a><code>bash run.sh graph</code></div></div>
     <p class="sources continue">
       <a href="#en-benchmark">Connect your own policy</a>
       <a href="#en-qa">Create spatial QA from scene graphs</a>
@@ -928,7 +928,7 @@ ManiSpatial-565K ─────────────────────
 <td><code>bash run.sh eval</code></td>
 </tr>
 <tr>
-<td><a href="#en-start-bridge">Build a scene graph</a></td>
+<td><a href="#en-start-bridge">Build a 4D scene graph from a robotic video</a></td>
 <td>Bridge v3.0 and <a href="#en-graph-services">graph services</a></td>
 <td><code>bash run.sh graph</code></td>
 </tr>
@@ -993,7 +993,7 @@ bash run.sh train
 </code></pre>
 <p>Once <code>20 tasks checked</code> appears, continue to <a href="#en-model-sim-check">60 episodes or the full benchmark</a>.</p>
 
-<h2 id="en-start-bridge">Build a scene graph from Bridge</h2>
+<h2 id="en-start-bridge">Build a 4D scene graph from a robotic video</h2>
 <p>The scene graph walkthrough uses Bridge source episode 1, a 45-frame recording of a block-stacking task. It is episode 0 in the exported subset. Download this split and inspect the annotations before building the graph.</p>
 <pre><code class="language-bash">source ./paths.local.sh
 hf download binwang02/ManiSpatial-565K --repo-type dataset \
@@ -1215,10 +1215,10 @@ bash "$SIMPLER_ROOT/run.sh" setup
 </tbody>
 </table></div>
 <p>The <a href="#en-files-model-qwen3-vl-qwen-vl-finetune-scripts-prepare_google_action_table-py">Google Robot decoder</a> maps BF16 predictions to controller actions using the training and inference quantiles. It rounds the six pose components to FP32 before converting their ranges and decodes gripper openness using the inference bounds.</p>
-</article><article lang="en" id="en-graph"><h1>Scene graphs</h1>
+</article><article lang="en" id="en-graph"><h1>4D scene graphs</h1>
 
 
-<p>A scene graph tracks objects, gripper interactions and changes in distance over a demonstration. Try the included object inventory on the first Bridge demonstration in ManiSpatial-565K, or supply your own recordings and object names.</p>
+<p>A 4D scene graph tracks how objects move in 3D and when the gripper interacts with them. Try the included object inventory on the first Bridge demonstration in ManiSpatial-565K, or supply your own recordings and object names.</p>
 
 <h2 id="en-graph-quick">Build a graph for Bridge episode 1</h2>
 <p>Download the Bridge split of <a href="#en-start-downloads">ManiSpatial-565K v3.0</a>. The default launcher extracts source episode 1 from this split on first use. Complete the <a href="#en-graph-inspect">environment setup</a>, <a href="#en-graph-services">weight downloads</a> and <a href="#en-deps">GPU dependencies</a> once. Use the <a href="#en-files-scene_graph_pipeline-examples-bridge-json">included inventory</a> for episode 1. Run from the repository root.</p>
