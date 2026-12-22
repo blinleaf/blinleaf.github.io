@@ -30,7 +30,7 @@
     <p class="lead">SpaVLA 把三维空间理解用于机器人控制。它从 RGB 图像中提取多层几何特征，同时融入视觉语言模型和动作专家。执行空间指令时，模型先根据首帧回答“抓哪个”或“放哪里”，再结合这个回答和最新画面，逐段预测动作。</p>
     <h2 id="zh-home-guides">运行 SpaVLA</h2>
     <p>首次使用请先<a href="#zh-start">准备文件和环境</a>，然后在项目根目录运行对应命令。</p>
-    <div class="link-list"><div class="task"><a href="#zh-model-inference"><span>Fractal 单图推理</span>首帧回答和四步动作</a><code>bash run.sh demo</code></div><div class="task"><a href="#zh-model-training"><span>Fractal 微调</span>单步训练的损失与梯度范数</a><code>bash run.sh train-smoke</code></div><div class="task"><a href="#zh-model-evaluation"><span>评测 SpaVLA</span>20 个任务、1,440 次试验的成功率</a><code>bash run.sh eval</code></div><div class="task"><a href="#zh-graph-quick"><span>生成场景图</span>场景图、实例掩码和校验报告</a><code>bash run.sh graph</code></div></div>
+    <div class="link-list"><div class="task"><a href="#zh-model-inference"><span>Fractal 单图推理</span>首帧回答和四步动作</a><code>bash run.sh demo</code></div><div class="task"><a href="#zh-model-training"><span>在 ManiSpatial-565K 上微调</span>训练日志和微调后的策略权重</a><code>bash run.sh train</code></div><div class="task"><a href="#zh-model-evaluation"><span>评测 SpaVLA</span>20 个任务、1,440 次试验的成功率</a><code>bash run.sh eval</code></div><div class="task"><a href="#zh-graph-quick"><span>生成场景图</span>场景图、实例掩码和校验报告</a><code>bash run.sh graph</code></div></div>
     <p class="sources continue">
       <a href="#zh-benchmark">用 SimplerEnv-Spatial 评测自己的策略</a>
       <a href="#zh-qa">从场景图生成空间问答</a>
@@ -121,9 +121,9 @@ ManiSpatial-565K ─────────────────────
 <td><code>bash run.sh demo</code></td>
 </tr>
 <tr>
-<td><a href="#zh-start-train">微调策略</a></td>
-<td>SpaVLA-6B 和 ManiSpatial-565K 的 Fractal 子集</td>
-<td><code>bash run.sh train-smoke</code></td>
+<td><a href="#zh-start-train">在 ManiSpatial-565K 上微调</a></td>
+<td>SpaVLA-6B 和完整的 ManiSpatial-565K</td>
+<td><code>bash run.sh train</code></td>
 </tr>
 <tr>
 <td><a href="#zh-start-eval">仿真评测</a></td>
@@ -162,7 +162,7 @@ ManiSpatial-565K ─────────────────────
 <tr>
 <td><a href="https://huggingface.co/datasets/binwang02/ManiSpatial-565K" rel="noopener noreferrer" target="_blank">ManiSpatial-565K</a></td>
 <td><code>MANI</code> → <code>$ASSETS/ManiSpatial-565K/v3.0</code></td>
-<td>单步训练使用 Fractal，联合训练使用三个子集，场景图教程使用 Bridge</td>
+<td>微调使用全部三个子集，场景图教程使用 Bridge</td>
 </tr>
 <tr>
 <td><a href="#zh-graph-services">下载场景图权重</a></td>
@@ -182,21 +182,14 @@ hf download binwang02/SpaVLA-6B --local-dir "$SPAVLA_MODEL_PATH"
 </code></pre>
 <p>指令是 <em>Pick the object from the white bowl.</em> 打开 <code>prediction.json</code>，可以看到模型识别出的物体和预测的四步动作。也可以<a href="#zh-model-client">换成自己的图片</a>。</p>
 
-<h2 id="zh-start-train">用 ManiSpatial-565K 训练</h2>
-<p>将 <code>MANI</code> 指向各数据集目录的上一级。先下载 Fractal 子集，运行单步训练检查。</p>
+<h2 id="zh-start-train">在 ManiSpatial-565K 上微调</h2>
+<p>下载 <a href="#zh-start-downloads">SpaVLA-6B</a> 后，将 <code>MANI</code> 指向 <code>ManiSpatial-565K/v3.0</code>。在仓库根目录运行以下命令，下载 Bridge、Fractal 和 DROID 并联合微调。</p>
 <pre><code class="language-bash">source ./paths.local.sh
 hf download binwang02/ManiSpatial-565K --repo-type dataset \
-  --include 'v3.0/ManiSpatial-565K-fractal/*' --local-dir "$(dirname "$MANI")"
+  --include 'v3.0/*' --local-dir "$(dirname "$MANI")"
+bash run.sh train
 </code></pre>
-<pre><code class="language-text">$MANI/ManiSpatial-565K-fractal/
-├── meta/{info.json,tasks.parquet,episodes/}
-├── data/
-├── videos/
-└── annotations/{episodes.jsonl,spatial_qa.jsonl}
-</code></pre>
-<pre><code class="language-bash">bash run.sh train-smoke
-</code></pre>
-<p>看到 <code>Step 1 complete</code> 后，在 <code>trained/trainer_state.json</code> 查看训练记录。下一步可进行<a href="#zh-model-training">联合训练并保存权重</a>。</p>
+<p>启动器默认使用 8 张 GPU，每 1,000 步保存一次权重。可通过 <code>NPROC_PER_NODE</code> 调整 GPU 数量。参见<a href="#zh-model-training">微调配置与权重加载</a>。</p>
 
 <h2 id="zh-start-eval">在仿真中评测策略</h2>
 <p>评测自己的策略请直接使用 <a href="#zh-benchmark">SimplerEnv-Spatial 通用评测教程</a>。</p>
@@ -337,14 +330,12 @@ python -m pip check
 </code></pre>
 <p>仅在自行接入客户端时需要此命令。<a href="https://github.com/blinleaf/SpaVLA/blob/main/model/examples/predict_image.py" rel="noopener noreferrer" target="_blank">示例客户端</a> 依次发送 <code>ping</code>、<code>reset</code> 和 <code>predict</code>。每条新轨迹开始时都要重置，即使指令相同。后续请求会结合首帧回答和新图像重新规划。服务使用 pickle 并共享轨迹状态，请只连接一个可信的本机客户端。运行一键推理或评测前，先用 Ctrl+C 停止独立服务。</p>
 
-<h2 id="zh-model-training">4. 微调动作策略</h2>
-<p>以<a href="#zh-model-weights">第 20,000 步的策略</a>为起点，在 <a href="https://huggingface.co/datasets/binwang02/ManiSpatial-565K" rel="noopener noreferrer" target="_blank">ManiSpatial-565K</a> 上微调。先下载 <a href="#zh-start-train">Fractal 子集</a>，并将 <code>MANI</code> 指向各数据集目录的上一级。</p>
-<pre><code class="language-bash">bash run.sh train-smoke
+<h2 id="zh-model-training">4. 在 ManiSpatial-565K 上微调</h2>
+<p>以<a href="#zh-model-weights">第 20,000 步的 SpaVLA-6B 权重</a>为起点，联合使用 Bridge、Fractal 和 DROID 微调策略。<a href="#zh-start-train">下载 ManiSpatial-565K</a> 后，将 <code>MANI</code> 指向包含三个子集的 <code>v3.0/</code> 目录。</p>
+<pre><code class="language-bash">bash run.sh train
 </code></pre>
-<p>启动器把问答与 16 步动作窗口对齐，在单卡上运行一个训练步，并检查损失和梯度范数。看到 <code>Step 1 complete</code> 后，在运行目录的 <code>trained/trainer_state.json</code> 中查看训练记录。需要保存权重时使用 <code>train</code>。</p>
-<h3 id="zh-model-part7">使用三个数据集训练</h3>
-<p>下载同一 LeRobot 版本的 Bridge、Fractal 和 DROID。下面的例子使用八张 GPU，每 1,000 步保存一次权重。可按设备数量调整 <code>NPROC_PER_NODE</code>。</p>
-<pre><code class="language-bash">NPROC_PER_NODE=8 bash run.sh train --max_steps 20000 --save_steps 1000 --report_to none
+<p>启动器将空间问答与 16 步动作窗口对齐，默认使用 8 张 GPU，每 1,000 步保存一次权重。可通过 <code>NPROC_PER_NODE</code> 设置 GPU 数量，通过 <code>--max_steps</code> 和 <code>--save_steps</code> 调整训练步数和保存间隔。</p>
+<pre><code class="language-bash">NPROC_PER_NODE=8 bash run.sh train --max_steps 20000 --save_steps 1000
 </code></pre>
 <p>要试用训练得到的策略，将 <code>paths.local.sh</code> 中的 <code>SPAVLA_CHECKPOINT</code> 设为本次运行目录下 <code>trained/</code> 的绝对路径，再执行 <code>bash run.sh demo</code>。</p>
 
@@ -408,8 +399,8 @@ bash "$SIMPLER_ROOT/run.sh" setup
 <pre><code class="language-bash">bash run.sh score /path/to/eval-XXXXXXXX
 </code></pre>
 <p>每个任务的得分为 72 次试验的成功率。<code>SRef</code> 和 <code>SRsn</code> 各自平均组内 10 个任务，<code>Avg</code> 平均全部 20 个任务。终端显示百分比。<code>summary.json</code> 以 0 到 1 的比例保存得分，<code>incomplete</code> 列出尚待补跑的试验。</p>
-<h3 id="zh-model-part15">动作解码</h3>
-<p>一键评测默认使用第一行。<a href="#zh-model-inference">单独启动服务</a>时，按仿真环境选择统计文件和推理模式。</p>
+<h3 id="zh-model-part14">动作解码</h3>
+<p>一键评测默认使用第一行。Google Robot 在两个环境中共用同一份动作解码表。<a href="#zh-model-inference">单独启动服务</a>时，按仿真环境选择统计文件和推理模式。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -426,7 +417,7 @@ bash "$SIMPLER_ROOT/run.sh" setup
 </tr>
 <tr>
 <td>SimplerEnv · Google VM/VA</td>
-<td><code>stats/google_robot_stats.json</code></td>
+<td><code>stats/google_robot_bf16.npz</code></td>
 <td><code>action_only</code></td>
 </tr>
 <tr>
@@ -436,7 +427,7 @@ bash "$SIMPLER_ROOT/run.sh" setup
 </tr>
 </tbody>
 </table></div>
-<p>在 SimplerEnv-Spatial 中，<a href="#zh-files-model-qwen3-vl-qwen-vl-finetune-scripts-prepare_google_action_table-py">Google Robot 解码器</a> 根据训练和推理分位数把 BF16 预测转换为控制器动作。六个位姿分量先按训练范围还原并舍入到 FP32，再转换到控制器范围。夹爪开合值直接按推理范围解码。</p>
+<p><a href="#zh-files-model-qwen3-vl-qwen-vl-finetune-scripts-prepare_google_action_table-py">Google Robot 解码器</a> 根据训练和推理分位数把 BF16 预测转换为控制器动作。六个位姿分量先按训练范围还原并舍入到 FP32，再转换到控制器范围。夹爪开合值直接按推理范围解码。</p>
 </article><article lang="zh" id="zh-graph"><h1>场景图生成</h1>
 
 
@@ -844,7 +835,7 @@ class Policy:
     <p class="lead">SpaVLA uses 3D geometry to turn spatial instructions into robot actions. Both the vision-language model and the action expert use multi-level geometric features extracted from RGB images. In spatial mode the model answers “Which object?” or “Where should it go?” on the first frame. The policy then uses that answer and the latest image to plan each new action chunk.</p>
     <h2 id="en-home-guides">Run SpaVLA</h2>
     <p>First time here? <a href="#en-start">Set up the files and environment</a>, then run a command from the project root.</p>
-    <div class="link-list"><div class="task"><a href="#en-model-inference"><span>Predict on a Fractal frame</span>The first-frame answer and four 7D actions</a><code>bash run.sh demo</code></div><div class="task"><a href="#en-model-training"><span>Fine-tune on Fractal</span>Loss and gradient norm for one training step</a><code>bash run.sh train-smoke</code></div><div class="task"><a href="#en-model-evaluation"><span>Evaluate SpaVLA</span>Success rates across 20 tasks and 1,440 episodes</a><code>bash run.sh eval</code></div><div class="task"><a href="#en-graph-quick"><span>Build a scene graph</span>A graph, instance masks and a validation report</a><code>bash run.sh graph</code></div></div>
+    <div class="link-list"><div class="task"><a href="#en-model-inference"><span>Predict on a Fractal frame</span>The first-frame answer and four 7D actions</a><code>bash run.sh demo</code></div><div class="task"><a href="#en-model-training"><span>Fine-tune on ManiSpatial-565K</span>Training logs and fine-tuned checkpoints</a><code>bash run.sh train</code></div><div class="task"><a href="#en-model-evaluation"><span>Evaluate SpaVLA</span>Success rates across 20 tasks and 1,440 episodes</a><code>bash run.sh eval</code></div><div class="task"><a href="#en-graph-quick"><span>Build a scene graph</span>A graph, instance masks and a validation report</a><code>bash run.sh graph</code></div></div>
     <p class="sources continue">
       <a href="#en-benchmark">Evaluate your policy on SimplerEnv-Spatial</a>
       <a href="#en-qa">Create spatial QA from scene graphs</a>
@@ -935,9 +926,9 @@ ManiSpatial-565K ─────────────────────
 <td><code>bash run.sh demo</code></td>
 </tr>
 <tr>
-<td><a href="#en-start-train">Fine-tune the policy</a></td>
-<td>SpaVLA-6B and the Fractal split of ManiSpatial-565K</td>
-<td><code>bash run.sh train-smoke</code></td>
+<td><a href="#en-start-train">Fine-tune on ManiSpatial-565K</a></td>
+<td>SpaVLA-6B and all three ManiSpatial-565K splits</td>
+<td><code>bash run.sh train</code></td>
 </tr>
 <tr>
 <td><a href="#en-start-eval">Test in simulation</a></td>
@@ -976,7 +967,7 @@ ManiSpatial-565K ─────────────────────
 <tr>
 <td><a href="https://huggingface.co/datasets/binwang02/ManiSpatial-565K" rel="noopener noreferrer" target="_blank">ManiSpatial-565K</a></td>
 <td><code>MANI</code> → <code>$ASSETS/ManiSpatial-565K/v3.0</code></td>
-<td>Fractal for the training check, all three splits for joint training, Bridge for the scene graph walkthrough</td>
+<td>All three splits for fine-tuning, Bridge for the scene graph walkthrough</td>
 </tr>
 <tr>
 <td><a href="#en-graph-services">Scene graph weights</a></td>
@@ -996,21 +987,14 @@ hf download binwang02/SpaVLA-6B --local-dir "$SPAVLA_MODEL_PATH"
 </code></pre>
 <p>The prompt is <em>Pick the object from the white bowl.</em> Open <code>prediction.json</code> to see which object the policy identified and the four actions it predicted. You can also <a href="#en-model-client">use your own image</a>.</p>
 
-<h2 id="en-start-train">Train on ManiSpatial-565K</h2>
-<p>Set <code>MANI</code> to the parent directory of the datasets. Download the Fractal split for the one-step training check.</p>
+<h2 id="en-start-train">Fine-tune on ManiSpatial-565K</h2>
+<p>After <a href="#en-start-downloads">downloading SpaVLA-6B</a>, set <code>MANI</code> to the <code>ManiSpatial-565K/v3.0</code> directory. Run the following commands from the repository root to download Bridge, Fractal and DROID and fine-tune on all three.</p>
 <pre><code class="language-bash">source ./paths.local.sh
 hf download binwang02/ManiSpatial-565K --repo-type dataset \
-  --include 'v3.0/ManiSpatial-565K-fractal/*' --local-dir "$(dirname "$MANI")"
+  --include 'v3.0/*' --local-dir "$(dirname "$MANI")"
+bash run.sh train
 </code></pre>
-<pre><code class="language-text">$MANI/ManiSpatial-565K-fractal/
-├── meta/{info.json,tasks.parquet,episodes/}
-├── data/
-├── videos/
-└── annotations/{episodes.jsonl,spatial_qa.jsonl}
-</code></pre>
-<pre><code class="language-bash">bash run.sh train-smoke
-</code></pre>
-<p>Look for <code>Step 1 complete</code> and inspect <code>trained/trainer_state.json</code>. Continue to <a href="#en-model-training">joint training and checkpoints</a> when ready.</p>
+<p>The launcher uses 8 GPUs by default and saves a checkpoint every 1,000 steps. Set <code>NPROC_PER_NODE</code> to match your GPU count. See <a href="#en-model-training">training settings and checkpoint loading</a>.</p>
 
 <h2 id="en-start-eval">Test the policy in simulation</h2>
 <p>To test your own policy, use the <a href="#en-benchmark">independent benchmark</a>.</p>
@@ -1151,14 +1135,12 @@ python -m pip check
 </code></pre>
 <p>Use this only for a separate client. The <a href="https://github.com/blinleaf/SpaVLA/blob/main/model/examples/predict_image.py" rel="noopener noreferrer" target="_blank">example client</a> sends <code>ping</code>, <code>reset</code> and <code>predict</code>. Reset at the beginning of each new episode even if the instruction is unchanged. Later calls reuse the first answer with fresh images. The server uses pickle and shares the episode state, so connect a single trusted client over localhost. Stop it with Ctrl+C before running a demo or benchmark.</p>
 
-<h2 id="en-model-training">4. Fine-tune the policy</h2>
-<p>Fine-tune the <a href="#en-model-weights">20,000-step policy</a> on <a href="https://huggingface.co/datasets/binwang02/ManiSpatial-565K" rel="noopener noreferrer" target="_blank">ManiSpatial-565K</a>. Start with the <a href="#en-start-train">Fractal split</a> and point <code>MANI</code> to the parent directory of the datasets.</p>
-<pre><code class="language-bash">bash run.sh train-smoke
+<h2 id="en-model-training">4. Fine-tune on ManiSpatial-565K</h2>
+<p>Start from the <a href="#en-model-weights">20,000-step SpaVLA-6B checkpoint</a> and fine-tune jointly on Bridge, Fractal and DROID. <a href="#en-start-train">Download ManiSpatial-565K</a> and set <code>MANI</code> to the <code>v3.0/</code> directory containing all three splits.</p>
+<pre><code class="language-bash">bash run.sh train
 </code></pre>
-<p>The launcher aligns questions with 16-step action windows, runs one optimizer step on a single GPU and checks the loss and gradient norm. Look for <code>Step 1 complete</code> and open <code>trained/trainer_state.json</code> in the run directory to inspect the log. Use <code>train</code> to save weights.</p>
-<h3 id="en-model-part7">Train on all three datasets</h3>
-<p>Download Bridge, Fractal and DROID in the same LeRobot version. The following example uses eight GPUs and saves a checkpoint every 1,000 steps. Set <code>NPROC_PER_NODE</code> for the available GPUs.</p>
-<pre><code class="language-bash">NPROC_PER_NODE=8 bash run.sh train --max_steps 20000 --save_steps 1000 --report_to none
+<p>The launcher aligns spatial questions and answers with 16-step action windows. It uses 8 GPUs by default and saves a checkpoint every 1,000 steps. Set <code>NPROC_PER_NODE</code> for your GPU count and use <code>--max_steps</code> and <code>--save_steps</code> to control the run length and checkpoint interval.</p>
+<pre><code class="language-bash">NPROC_PER_NODE=8 bash run.sh train --max_steps 20000 --save_steps 1000
 </code></pre>
 <p>To try your trained policy, set <code>SPAVLA_CHECKPOINT</code> in <code>paths.local.sh</code> to the absolute path of <code>trained/</code> inside the run directory, then run <code>bash run.sh demo</code>.</p>
 
@@ -1173,7 +1155,7 @@ cp -a "$TR_DIR" outputs/python/
 cp transformer_sync/*.py outputs/python/transformers/models/qwen3_vl/
 export PYTHONPATH="$PWD/outputs/python:$FT:$PWD/Qwen3-VL/qwen-vl-utils/src:${PYTHONPATH:-}"
 </code></pre>
-<p>For the downloaded split, choose the robots you want and create a new training directory. The script uses the <a href="https://github.com/blinleaf/SpaVLA/blob/main/model/Qwen3-VL/qwen-vl-finetune/configs/manispatial/template.yaml" rel="noopener noreferrer" target="_blank">training template</a> and links videos and Parquet files in place. Keep the source files available. If you already have <code>DATA_CONFIG</code> from your own export, skip to the <a href="#en-model-optimizer">optimizer check</a>.</p>
+<p>Choose the robots to include and create a new training directory. The script uses the <a href="https://github.com/blinleaf/SpaVLA/blob/main/model/Qwen3-VL/qwen-vl-finetune/configs/manispatial/template.yaml" rel="noopener noreferrer" target="_blank">training template</a> and links videos and Parquet files in place. Keep the source files available. If you already have <code>DATA_CONFIG</code> from your own export, skip to the <a href="#en-model-optimizer">optimizer check</a>.</p>
 <pre><code class="language-bash">ROBOTS=(bridge fractal droid)
 python "$FT/scripts/prepare_manispatial.py" --source "$MANI" \
   --robots "${ROBOTS[@]}" --output "$WORK/training"
@@ -1222,8 +1204,8 @@ bash "$SIMPLER_ROOT/run.sh" setup
 <pre><code class="language-bash">bash run.sh score /path/to/eval-XXXXXXXX
 </code></pre>
 <p>Each task score is the success rate over 72 trials. <code>SRef</code> and <code>SRsn</code> average the ten task scores in each group. <code>Avg</code> averages all 20. The terminal displays percentages. In <code>summary.json</code>, scores are fractions and <code>incomplete</code> lists any missing trials.</p>
-<h3 id="en-model-part15">Action decoding</h3>
-<p>The launcher selects the first row. For a <a href="#en-model-inference">standalone server</a>, use the settings for your simulator.</p>
+<h3 id="en-model-part14">Action decoding</h3>
+<p>The launcher selects the first row. Google Robot uses the same action table in both environments. For a <a href="#en-model-inference">standalone server</a>, use the settings for your simulator.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1240,7 +1222,7 @@ bash "$SIMPLER_ROOT/run.sh" setup
 </tr>
 <tr>
 <td>SimplerEnv · Google VM/VA</td>
-<td><code>stats/google_robot_stats.json</code></td>
+<td><code>stats/google_robot_bf16.npz</code></td>
 <td><code>action_only</code></td>
 </tr>
 <tr>
@@ -1250,7 +1232,7 @@ bash "$SIMPLER_ROOT/run.sh" setup
 </tr>
 </tbody>
 </table></div>
-<p>For SimplerEnv-Spatial, the <a href="#en-files-model-qwen3-vl-qwen-vl-finetune-scripts-prepare_google_action_table-py">Google Robot decoder</a> maps BF16 predictions to controller actions using the training and inference quantiles. It rounds the six pose components to FP32 before converting their ranges and decodes gripper openness using the inference bounds.</p>
+<p>The <a href="#en-files-model-qwen3-vl-qwen-vl-finetune-scripts-prepare_google_action_table-py">Google Robot decoder</a> maps BF16 predictions to controller actions using the training and inference quantiles. It rounds the six pose components to FP32 before converting their ranges and decodes gripper openness using the inference bounds.</p>
 </article><article lang="en" id="en-graph"><h1>Scene graphs</h1>
 
 
