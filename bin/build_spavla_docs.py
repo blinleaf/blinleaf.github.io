@@ -24,12 +24,12 @@ MENU = [
     ("home", "Overview", "文档首页"),
     ("start", "Quickstart", "快速上手"), ("start-downloads", "Downloads", "资源下载"),
     (None, "SpaVLA", "SpaVLA 模型"), ("model", "Installation", "安装与配置"),
-    ("model-inference", "Inference", "模型推理"), ("model-training", "Training", "模型训练"),
-    (None, "Evaluation", "模型评测"),
+    ("model-inference", "Inference", "模型推理"), ("model-training", "Fine-tuning", "模型微调"),
+    (None, "Benchmark", "评测基准"),
     ("benchmark", "SimplerEnv-Spatial", "SimplerEnv-Spatial"),
     ("benchmark-policy", "Your policy", "接入自己的策略"),
     ("model-evaluation", "SpaVLA example", "SpaVLA 评测示例"),
-    (None, "ManiSpatial", "ManiSpatial 数据"),
+    (None, "ManiSpatial-565K", "ManiSpatial-565K"),
     ("graph", "Scene graphs", "场景图生成"), ("deps", "GPU dependencies", "GPU 依赖"),
     ("qa", "Spatial QA", "空间问答标注"), ("qa-export", "LeRobot export", "LeRobot 导出"),
     (None, "Reference", "参考资料"),
@@ -73,13 +73,14 @@ def landing(lang, intro, tasks):
     <p>{first}<a href="#{lang}-start">{setup}</a>{suffix}</p>
     <div class="link-list">{"".join(links)}</div>
     <p class="sources continue">
-      <a href="#{lang}-benchmark">{tr("Evaluate your policy on SimplerEnv-Spatial", "用 SimplerEnv-Spatial 评测自己的策略")}</a>
+      <a href="#{lang}-benchmark">{tr("Connect your own policy", "接入自己的策略")}</a>
       <a href="#{lang}-qa">{tr("Create spatial QA from scene graphs", "从场景图生成空间问答")}</a>
     </p>
     <h2 id="{lang}-home-downloads">{tr("Downloads", "下载")}</h2>
     <p class="sources">
     <a href="https://huggingface.co/binwang02/SpaVLA-6B" target="_blank" rel="noopener noreferrer">{tr("SpaVLA-6B weights", "SpaVLA-6B 权重")}</a>
     <a href="https://huggingface.co/datasets/binwang02/ManiSpatial-565K" target="_blank" rel="noopener noreferrer">{tr("ManiSpatial-565K dataset", "ManiSpatial-565K 数据集")}</a>
+    <a href="https://github.com/blinleaf/SimplerEnv-Spatial" target="_blank" rel="noopener noreferrer">{tr("SimplerEnv-Spatial benchmark", "SimplerEnv-Spatial 评测基准")}</a>
     <a href="#{lang}-start-downloads">{tr("All files and paths", "全部文件与路径")}</a>
     </p>
     """

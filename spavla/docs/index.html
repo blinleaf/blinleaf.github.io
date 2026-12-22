@@ -23,22 +23,23 @@
 <a class="github" title="GitHub" href="https://github.com/blinleaf/SpaVLA" target="_blank" rel="noopener">GitHub</a>
 <a class="language" href="#zh-home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20Z"/></svg><span>中文</span></a>
 </div></div></header>
-<div class="shell"><aside id="sidebar"><nav lang="zh" aria-label="文档目录"><a href="#zh-home">文档首页</a><a href="#zh-start">快速上手</a><a href="#zh-start-downloads">资源下载</a><hr><a href="#zh-model">安装与配置</a><a href="#zh-model-inference">模型推理</a><a href="#zh-model-training">模型训练</a><hr><a href="#zh-benchmark">SimplerEnv-Spatial</a><a href="#zh-benchmark-policy">接入自己的策略</a><a href="#zh-model-evaluation">SpaVLA 评测示例</a><hr><a href="#zh-graph">场景图生成</a><a href="#zh-deps">GPU 依赖</a><a href="#zh-qa">空间问答标注</a><a href="#zh-qa-export">LeRobot 导出</a><hr><a href="#zh-start-problems">常见问题</a><a href="#zh-files">配套文件</a></nav><nav lang="en" aria-label="Documentation"><a href="#en-home">Overview</a><a href="#en-start">Quickstart</a><a href="#en-start-downloads">Downloads</a><hr><a href="#en-model">Installation</a><a href="#en-model-inference">Inference</a><a href="#en-model-training">Training</a><hr><a href="#en-benchmark">SimplerEnv-Spatial</a><a href="#en-benchmark-policy">Your policy</a><a href="#en-model-evaluation">SpaVLA example</a><hr><a href="#en-graph">Scene graphs</a><a href="#en-deps">GPU dependencies</a><a href="#en-qa">Spatial QA</a><a href="#en-qa-export">LeRobot export</a><hr><a href="#en-start-problems">Troubleshooting</a><a href="#en-files">Reference files</a></nav></aside>
+<div class="shell"><aside id="sidebar"><nav lang="zh" aria-label="文档目录"><a href="#zh-home">文档首页</a><a href="#zh-start">快速上手</a><a href="#zh-start-downloads">资源下载</a><hr><a href="#zh-model">安装与配置</a><a href="#zh-model-inference">模型推理</a><a href="#zh-model-training">模型微调</a><hr><a href="#zh-benchmark">SimplerEnv-Spatial</a><a href="#zh-benchmark-policy">接入自己的策略</a><a href="#zh-model-evaluation">SpaVLA 评测示例</a><hr><a href="#zh-graph">场景图生成</a><a href="#zh-deps">GPU 依赖</a><a href="#zh-qa">空间问答标注</a><a href="#zh-qa-export">LeRobot 导出</a><hr><a href="#zh-start-problems">常见问题</a><a href="#zh-files">配套文件</a></nav><nav lang="en" aria-label="Documentation"><a href="#en-home">Overview</a><a href="#en-start">Quickstart</a><a href="#en-start-downloads">Downloads</a><hr><a href="#en-model">Installation</a><a href="#en-model-inference">Inference</a><a href="#en-model-training">Fine-tuning</a><hr><a href="#en-benchmark">SimplerEnv-Spatial</a><a href="#en-benchmark-policy">Your policy</a><a href="#en-model-evaluation">SpaVLA example</a><hr><a href="#en-graph">Scene graphs</a><a href="#en-deps">GPU dependencies</a><a href="#en-qa">Spatial QA</a><a href="#en-qa-export">LeRobot export</a><hr><a href="#en-start-problems">Troubleshooting</a><a href="#en-files">Reference files</a></nav></aside>
 <button class="backdrop" tabindex="-1" aria-label="Close menu" hidden></button>
 <main tabindex="-1"><article lang="zh" id="zh-home">
     <h1>SpaVLA 文档</h1>
-    <p class="lead">SpaVLA 把三维空间理解用于机器人控制。它从 RGB 图像中提取多层几何特征，同时融入视觉语言模型和动作专家。执行空间指令时，模型先根据首帧回答“抓哪个”或“放哪里”，再结合这个回答和最新画面，逐段预测动作。</p>
+    <p class="lead">SpaVLA 从 RGB 图像中理解三维空间，将语言指令转化为机器人动作。</p>
     <h2 id="zh-home-guides">运行 SpaVLA</h2>
     <p>首次使用请先<a href="#zh-start">准备文件和环境</a>，然后在项目根目录运行对应命令。</p>
-    <div class="link-list"><div class="task"><a href="#zh-model-inference"><span>单图推理</span>目标物体和四步动作</a><code>bash run.sh demo</code></div><div class="task"><a href="#zh-model-training"><span>在 ManiSpatial-565K 上微调</span>训练日志和微调后的策略权重</a><code>bash run.sh train</code></div><div class="task"><a href="#zh-model-evaluation"><span>评测 SpaVLA</span>20 个任务、1,440 次试验的成功率</a><code>bash run.sh eval</code></div><div class="task"><a href="#zh-graph-quick"><span>生成场景图</span>场景图、实例掩码和校验报告</a><code>bash run.sh graph</code></div></div>
+    <div class="link-list"><div class="task"><a href="#zh-model-inference"><span>单图推理</span>目标物体和四步动作</a><code>bash run.sh demo</code></div><div class="task"><a href="#zh-model-training"><span>在 ManiSpatial-565K 上微调</span>训练日志和微调后的策略权重</a><code>bash run.sh train</code></div><div class="task"><a href="#zh-model-evaluation"><span>在 SimplerEnv-Spatial 上评测</span>20 个任务、1,440 次试验的成功率</a><code>bash run.sh eval</code></div><div class="task"><a href="#zh-graph-quick"><span>生成场景图</span>场景图、实例掩码和校验报告</a><code>bash run.sh graph</code></div></div>
     <p class="sources continue">
-      <a href="#zh-benchmark">用 SimplerEnv-Spatial 评测自己的策略</a>
+      <a href="#zh-benchmark">接入自己的策略</a>
       <a href="#zh-qa">从场景图生成空间问答</a>
     </p>
     <h2 id="zh-home-downloads">下载</h2>
     <p class="sources">
     <a href="https://huggingface.co/binwang02/SpaVLA-6B" target="_blank" rel="noopener noreferrer">SpaVLA-6B 权重</a>
     <a href="https://huggingface.co/datasets/binwang02/ManiSpatial-565K" target="_blank" rel="noopener noreferrer">ManiSpatial-565K 数据集</a>
+    <a href="https://github.com/blinleaf/SimplerEnv-Spatial" target="_blank" rel="noopener noreferrer">SimplerEnv-Spatial 评测基准</a>
     <a href="#zh-start-downloads">全部文件与路径</a>
     </p>
     <details class="background" id="zh-home-part1"><summary>三个模块如何衔接</summary>
@@ -105,7 +106,7 @@ ManiSpatial-565K ─────────────────────
 
 
 <h2 id="zh-start-inputs">选择起点</h2>
-<p>在 Linux 工作站或 GPU 服务器上，进入包含 <code>run.sh</code> 的项目根目录。按目标选择一项即可。模型、模拟器和数据管线各自使用独立环境。</p>
+<p>在 Linux 上进入仓库根目录，运行对应命令。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -116,23 +117,23 @@ ManiSpatial-565K ─────────────────────
 </thead>
 <tbody>
 <tr>
-<td><a href="#zh-start-image">预测动作</a></td>
-<td><a href="#zh-model-setup">模型环境</a>和 SpaVLA-6B，仓库已附示例图片</td>
+<td><a href="#zh-start-image">单图推理</a></td>
+<td><a href="#zh-model-setup">模型环境</a>和 SpaVLA-6B</td>
 <td><code>bash run.sh demo</code></td>
 </tr>
 <tr>
 <td><a href="#zh-start-train">在 ManiSpatial-565K 上微调</a></td>
-<td>SpaVLA-6B 和完整的 ManiSpatial-565K</td>
+<td>SpaVLA-6B 和<a href="#zh-start-downloads">全部三个子集</a></td>
 <td><code>bash run.sh train</code></td>
 </tr>
 <tr>
-<td><a href="#zh-start-eval">仿真评测</a></td>
-<td>推理权重和 <a href="#zh-model-sim-setup">SimplerEnv-Spatial</a></td>
-<td><code>bash run.sh eval-smoke</code></td>
+<td><a href="#zh-start-eval">在 SimplerEnv-Spatial 上评测</a></td>
+<td>SpaVLA-6B 和<a href="#zh-model-sim-setup">模拟器环境</a></td>
+<td><code>bash run.sh eval</code></td>
 </tr>
 <tr>
 <td><a href="#zh-start-bridge">生成场景图</a></td>
-<td>Bridge v3.0 子集和<a href="#zh-graph-services">场景图服务</a></td>
+<td>Bridge v3.0 和<a href="#zh-graph-services">场景图服务</a></td>
 <td><code>bash run.sh graph</code></td>
 </tr>
 </tbody>
@@ -190,9 +191,8 @@ bash run.sh train
 </code></pre>
 <p>启动器默认使用 8 张 GPU，每 1,000 步保存一次权重。可通过 <code>NPROC_PER_NODE</code> 调整 GPU 数量。参见<a href="#zh-model-training">微调配置与权重加载</a>。</p>
 
-<h2 id="zh-start-eval">在仿真中评测策略</h2>
-<p>评测自己的策略请直接使用 <a href="#zh-benchmark">SimplerEnv-Spatial 通用评测教程</a>。</p>
-<p>评测 SpaVLA 时，完成 <a href="#zh-model-sim-setup">SimplerEnv-Spatial 安装</a>后，先让每个任务运行两步，检查 20 个仿真场景和模型通信。</p>
+<h2 id="zh-start-eval">在 SimplerEnv-Spatial 上评测</h2>
+<p><a href="#zh-benchmark">接入自己的策略</a>，或为 SpaVLA <a href="#zh-model-sim-setup">安装模拟器</a>。以下命令在 20 个任务上各运行两步。</p>
 <pre><code class="language-bash">bash run.sh eval-smoke
 </code></pre>
 <p>看到 <code>20 tasks checked</code> 后，继续<a href="#zh-model-sim-check">运行 60 条轨迹或完整评测</a>。</p>
@@ -354,14 +354,14 @@ head -n 10 "$DATA_CONFIG"
 <pre><code class="language-bash">SMOKE_TEST=1 OUTPUT_DIR="$WORK/smoke" bash "$FT/scripts/train_stage3_spavla.sh"
 </code></pre>
 
-<h2 id="zh-model-evaluation">5. 用 SpaVLA 评测 SimplerEnv-Spatial</h2>
-<p>本节使用 SpaVLA 权重。若要评测自己的策略，请直接使用 <a href="#zh-benchmark">SimplerEnv-Spatial 通用评测教程</a>。</p>
+<h2 id="zh-model-evaluation">5. 在 SimplerEnv-Spatial 上评测 SpaVLA</h2>
+<p>其他策略请参考<a href="#zh-benchmark">接入指南</a>。</p>
 
 <h3 id="zh-model-sim-setup">首次安装模拟器</h3>
 <p>先完成<a href="#zh-model-setup">模型安装</a>，在支持 NVIDIA GPU 渲染和 Vulkan 的机器上，从仓库根目录执行。模拟器使用独立环境。启动器在同一台机器上用模型环境运行策略，用 <code>SIMPLER_PYTHON</code> 运行仿真，无需机器人训练数据。</p>
 <pre><code class="language-bash">source ./paths.local.sh
 git clone https://github.com/blinleaf/SimplerEnv-Spatial.git "$SIMPLER_ROOT"
-git -C "$SIMPLER_ROOT" checkout --detach 1272e7ba1d08984dd7855f44154aa86ea9ef484b
+git -C "$SIMPLER_ROOT" checkout --detach 83805e284d14736a3734107d9bf72412f1118ef6
 bash "$SIMPLER_ROOT/run.sh" setup
 </code></pre>
 <p>已有环境时，跳过上面的安装命令，把 <code>SIMPLER_ROOT</code> 指向评测仓库，<code>SIMPLER_PYTHON</code> 指向模拟器环境中的 Python 可执行文件。场景和纹理资源默认放在 <code>$SIMPLER_ROOT/ManiSkill2_real2sim/data</code>，放在其他位置时请设置 <code>MS2_REAL2SIM_ASSET_DIR</code>。</p>
@@ -734,7 +734,7 @@ python -m pytest -q tests
 </article><article lang="zh" id="zh-benchmark"><h1>SimplerEnv-Spatial</h1>
 
 
-<p>SimplerEnv-Spatial 评测机器人能否按空间指令完成操作。你的策略每步接收一张 RGB 图像和一条指令，返回一个动作。评测使用仿真中的 Google Robot，接入自己的策略无需下载其他模型的权重。 <a href="https://github.com/blinleaf/SimplerEnv-Spatial" rel="noopener" target="_blank">获取评测代码</a></p>
+<p>我们基于 SimplerEnv 为 <a href="https://blinleaf.github.io/spavla/" rel="noopener noreferrer" target="_blank">SpaVLA</a> 设计了 20 个闭环任务，评测空间指代与推理能力。 <a href="https://github.com/blinleaf/SimplerEnv-Spatial" rel="noopener" target="_blank">获取评测代码</a></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -823,18 +823,19 @@ class Policy:
 <p>需要一个完整的模型接入示例时，可参考 <a href="#zh-model-evaluation">SpaVLA 评测</a>。评测代码使用 <a href="#zh-files-simplerenv-spatial-license">MIT 许可</a>。模拟器保留其<a href="#zh-files-simplerenv-spatial-maniskill2_real2sim-license">许可</a>和<a href="#zh-files-simplerenv-spatial-maniskill2_real2sim-notice">声明</a>。</p>
 </article><article lang="en" id="en-home">
     <h1>SpaVLA Documentation</h1>
-    <p class="lead">SpaVLA uses 3D geometry to turn spatial instructions into robot actions. Both the vision-language model and the action expert use multi-level geometric features extracted from RGB images. In spatial mode the model answers “Which object?” or “Where should it go?” on the first frame. The policy then uses that answer and the latest image to plan each new action chunk.</p>
+    <p class="lead">SpaVLA uses 3D spatial understanding to turn RGB images and language instructions into robot actions.</p>
     <h2 id="en-home-guides">Run SpaVLA</h2>
     <p>First time here? <a href="#en-start">Set up the files and environment</a>, then run a command from the project root.</p>
-    <div class="link-list"><div class="task"><a href="#en-model-inference"><span>Predict on a frame</span>Target object and four 7D actions</a><code>bash run.sh demo</code></div><div class="task"><a href="#en-model-training"><span>Fine-tune on ManiSpatial-565K</span>Training logs and fine-tuned checkpoints</a><code>bash run.sh train</code></div><div class="task"><a href="#en-model-evaluation"><span>Evaluate SpaVLA</span>Success rates across 20 tasks and 1,440 episodes</a><code>bash run.sh eval</code></div><div class="task"><a href="#en-graph-quick"><span>Build a scene graph</span>A graph, instance masks and a validation report</a><code>bash run.sh graph</code></div></div>
+    <div class="link-list"><div class="task"><a href="#en-model-inference"><span>Predict on a frame</span>Target object and four 7D actions</a><code>bash run.sh demo</code></div><div class="task"><a href="#en-model-training"><span>Fine-tune on ManiSpatial-565K</span>Training logs and fine-tuned checkpoints</a><code>bash run.sh train</code></div><div class="task"><a href="#en-model-evaluation"><span>Evaluate on SimplerEnv-Spatial</span>Success rates across 20 tasks and 1,440 episodes</a><code>bash run.sh eval</code></div><div class="task"><a href="#en-graph-quick"><span>Build a scene graph</span>A graph, instance masks and a validation report</a><code>bash run.sh graph</code></div></div>
     <p class="sources continue">
-      <a href="#en-benchmark">Evaluate your policy on SimplerEnv-Spatial</a>
+      <a href="#en-benchmark">Connect your own policy</a>
       <a href="#en-qa">Create spatial QA from scene graphs</a>
     </p>
     <h2 id="en-home-downloads">Downloads</h2>
     <p class="sources">
     <a href="https://huggingface.co/binwang02/SpaVLA-6B" target="_blank" rel="noopener noreferrer">SpaVLA-6B weights</a>
     <a href="https://huggingface.co/datasets/binwang02/ManiSpatial-565K" target="_blank" rel="noopener noreferrer">ManiSpatial-565K dataset</a>
+    <a href="https://github.com/blinleaf/SimplerEnv-Spatial" target="_blank" rel="noopener noreferrer">SimplerEnv-Spatial benchmark</a>
     <a href="#en-start-downloads">All files and paths</a>
     </p>
     <details class="background" id="en-home-part1"><summary>How the three modules fit together</summary>
@@ -901,7 +902,7 @@ ManiSpatial-565K ─────────────────────
 
 
 <h2 id="en-start-inputs">Pick a starting point</h2>
-<p>Run the commands from the directory containing <code>run.sh</code> on a Linux workstation or GPU server. Choose one task. The model, simulator and data pipelines have separate environments.</p>
+<p>Run these commands from the repository root on Linux.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -912,23 +913,23 @@ ManiSpatial-565K ─────────────────────
 </thead>
 <tbody>
 <tr>
-<td><a href="#en-start-image">Try a prediction</a></td>
-<td><a href="#en-model-setup">Model environment</a> and SpaVLA-6B. The sample image is included.</td>
+<td><a href="#en-start-image">Predict on a frame</a></td>
+<td><a href="#en-model-setup">Model setup</a> and SpaVLA-6B</td>
 <td><code>bash run.sh demo</code></td>
 </tr>
 <tr>
 <td><a href="#en-start-train">Fine-tune on ManiSpatial-565K</a></td>
-<td>SpaVLA-6B and all three ManiSpatial-565K splits</td>
+<td>SpaVLA-6B and <a href="#en-start-downloads">all three splits</a></td>
 <td><code>bash run.sh train</code></td>
 </tr>
 <tr>
-<td><a href="#en-start-eval">Test in simulation</a></td>
-<td>Inference weights and <a href="#en-model-sim-setup">SimplerEnv-Spatial</a></td>
-<td><code>bash run.sh eval-smoke</code></td>
+<td><a href="#en-start-eval">Evaluate on SimplerEnv-Spatial</a></td>
+<td>SpaVLA-6B and <a href="#en-model-sim-setup">simulator setup</a></td>
+<td><code>bash run.sh eval</code></td>
 </tr>
 <tr>
-<td><a href="#en-start-bridge">Process a recording</a></td>
-<td>Bridge v3.0 split and <a href="#en-graph-services">graph services</a></td>
+<td><a href="#en-start-bridge">Build a scene graph</a></td>
+<td>Bridge v3.0 and <a href="#en-graph-services">graph services</a></td>
 <td><code>bash run.sh graph</code></td>
 </tr>
 </tbody>
@@ -986,9 +987,8 @@ bash run.sh train
 </code></pre>
 <p>The launcher uses 8 GPUs by default and saves a checkpoint every 1,000 steps. Set <code>NPROC_PER_NODE</code> to match your GPU count. See <a href="#en-model-training">training settings and checkpoint loading</a>.</p>
 
-<h2 id="en-start-eval">Test the policy in simulation</h2>
-<p>To test your own policy, use the <a href="#en-benchmark">independent benchmark</a>.</p>
-<p>To test SpaVLA, after <a href="#en-model-sim-setup">installing SimplerEnv-Spatial</a>, check all 20 tasks with two simulator steps per task.</p>
+<h2 id="en-start-eval">Evaluate on SimplerEnv-Spatial</h2>
+<p><a href="#en-benchmark">Connect your policy</a> or <a href="#en-model-sim-setup">set up the simulator</a> for SpaVLA. The quick check runs two steps on each of the 20 tasks.</p>
 <pre><code class="language-bash">bash run.sh eval-smoke
 </code></pre>
 <p>Once <code>20 tasks checked</code> appears, continue to <a href="#en-model-sim-check">60 episodes or the full benchmark</a>.</p>
@@ -1151,13 +1151,13 @@ head -n 10 "$DATA_CONFIG"
 </code></pre>
 
 <h2 id="en-model-evaluation">5. Evaluate SpaVLA on SimplerEnv-Spatial</h2>
-<p>This example uses the SpaVLA checkpoints. To evaluate your own policy, follow the <a href="#en-benchmark">SimplerEnv-Spatial guide</a>.</p>
+<p>For other policies, see <a href="#en-benchmark">Connect your policy</a>.</p>
 
 <h3 id="en-model-sim-setup">Install the simulator once</h3>
 <p>Start at the repository root after <a href="#en-model-setup">model setup</a>. Use a machine with NVIDIA GPU rendering and a working Vulkan driver. The simulator has its own Python environment. The launcher runs the policy in the model environment and the benchmark with <code>SIMPLER_PYTHON</code> on the same machine. No robot dataset is needed.</p>
 <pre><code class="language-bash">source ./paths.local.sh
 git clone https://github.com/blinleaf/SimplerEnv-Spatial.git "$SIMPLER_ROOT"
-git -C "$SIMPLER_ROOT" checkout --detach 1272e7ba1d08984dd7855f44154aa86ea9ef484b
+git -C "$SIMPLER_ROOT" checkout --detach 83805e284d14736a3734107d9bf72412f1118ef6
 bash "$SIMPLER_ROOT/run.sh" setup
 </code></pre>
 <p>For an existing installation, skip the block above and set <code>SIMPLER_ROOT</code> to the repository and <code>SIMPLER_PYTHON</code> to the simulator's Python executable. By default the simulator reads assets from <code>$SIMPLER_ROOT/ManiSkill2_real2sim/data</code>. Set <code>MS2_REAL2SIM_ASSET_DIR</code> if you keep them elsewhere. Check that the folder contains the scene assets and textures.</p>
@@ -1530,7 +1530,7 @@ python -m pytest -q tests
 </article><article lang="en" id="en-benchmark"><h1>SimplerEnv-Spatial</h1>
 
 
-<p>SimplerEnv-Spatial evaluates how well a robot policy follows spatial instructions. Your policy receives an RGB image and an instruction, then returns one action per simulator step. The benchmark runs on a simulated Google Robot. You can evaluate your own policy without downloading any model weights from this project. <a href="https://github.com/blinleaf/SimplerEnv-Spatial" rel="noopener" target="_blank">Get the benchmark code</a></p>
+<p>We built this benchmark on SimplerEnv for <a href="https://blinleaf.github.io/spavla/" rel="noopener noreferrer" target="_blank">SpaVLA</a> to test spatial referring and reasoning in 20 closed-loop tasks. <a href="https://github.com/blinleaf/SimplerEnv-Spatial" rel="noopener" target="_blank">Get the benchmark code</a></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
