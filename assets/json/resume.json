@@ -33,9 +33,7 @@
       "studyType": "Ph.D. Student",
       "startDate": "2025",
       "endDate": "",
-      "courses": [
-        "Advisor: Dahua Lin"
-      ]
+      "courses": ["Advisor: Dahua Lin"]
     },
     {
       "institution": "Huazhong University of Science and Technology",
@@ -47,9 +45,7 @@
       "distinction": "with Honors",
       "startDate": "2021",
       "endDate": "2025",
-      "courses": [
-        "Ranking: #1 in Elite Undergraduate Program"
-      ]
+      "courses": ["Ranking: #1 in Elite Undergraduate Program"]
     }
   ],
   "work": [
@@ -62,9 +58,7 @@
       "startDate": "2024-10",
       "endDate": "",
       "summary": "Supervisors: Jingbo Wang and Jiangmiao Pang",
-      "highlights": [
-        "Egocentric learning and humanoid robotics"
-      ]
+      "highlights": ["Egocentric learning and humanoid robotics"]
     },
     {
       "name": "ByteDance",
@@ -169,25 +163,12 @@
     {
       "name": "Programming Languages",
       "icon": "fa-solid fa-code",
-      "keywords": [
-        "C++",
-        "Python",
-        "Go",
-        "Java",
-        "SQL",
-        "Verilog"
-      ]
+      "keywords": ["C++", "Python", "Go", "Java", "SQL", "Verilog"]
     },
     {
       "name": "Tools & Platforms",
       "icon": "fa-brands fa-linux",
-      "keywords": [
-        "Linux",
-        "ROS",
-        "Franka Emika Panda",
-        "Unitree G1",
-        "ARX LIFT"
-      ]
+      "keywords": ["Linux", "ROS", "Franka Emika Panda", "Unitree G1", "ARX LIFT"]
     }
   ],
   "languages": [

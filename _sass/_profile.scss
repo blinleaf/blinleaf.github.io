@@ -285,7 +285,10 @@ html[data-theme="dark"] .profile-page .profile-timeline .tl-logo {
 }
 
 .profile-page #experience {
-  .tl-sub, .tl-note {text-wrap: balance;}
+  .tl-sub,
+  .tl-note {
+    text-wrap: balance;
+  }
 }
 
 @media (max-width: 576px) {
@@ -298,12 +301,24 @@ html[data-theme="dark"] .profile-page .profile-timeline .tl-logo {
   // Reserve logo space beside the date and institution only.
   .profile-page #education,
   .profile-page #experience {
-    .profile-timeline > li {position: relative;}
-    .tl-body.has-logo {position: static; padding-right: 0;}
-    .has-logo .tl-title {padding-right: calc(var(--logo-width) + .75rem);}
-    .tl-logo {top: .3125rem; transform: none;}
+    .profile-timeline > li {
+      position: relative;
+    }
+    .tl-body.has-logo {
+      position: static;
+      padding-right: 0;
+    }
+    .has-logo .tl-title {
+      padding-right: calc(var(--logo-width) + 0.75rem);
+    }
+    .tl-logo {
+      top: 0.3125rem;
+      transform: none;
+    }
   }
-  .profile-page #experience .tl-loc {white-space: nowrap;}
+  .profile-page #experience .tl-loc {
+    white-space: nowrap;
+  }
 }
 
 /* Keep the introduction independent of the photograph's aspect ratio. */
@@ -314,92 +329,204 @@ html[data-theme="dark"] .profile-page .profile-timeline .tl-logo {
   column-gap: clamp(1.5rem, 3.5vw, 2rem);
   align-items: start;
 }
-.profile-page .intro .post-header {grid-area: heading;}
-.profile-page .intro .post-header .desc {margin-bottom: 1.35rem; text-wrap:balance;}
-.profile-page .intro .post-header .desc a > span {color:inherit;}
-.profile-page .intro .clearfix {grid-area: about; container-type: inline-size;}
-.profile-page .intro .clearfix > p {line-height: 1.55; text-wrap: balance;}
-.profile-page .intro .clearfix > p:last-child {margin-bottom: 0;}
-.profile-page .intro .clearfix > p a[href*="dahua.site"], .profile-page .intro a[href*="shlab.org.cn"], .profile-page .intro .clearfix a[href*="zju.edu.cn"] {white-space:nowrap;}
-.profile-page .intro .research-lead {display:block; line-height:1.45; margin-bottom:.22rem; text-wrap:balance;}
+.profile-page .intro .post-header {
+  grid-area: heading;
+}
+.profile-page .intro .post-header .desc {
+  margin-bottom: 1.35rem;
+  text-wrap: balance;
+}
+.profile-page .intro .post-header .desc a > span {
+  color: inherit;
+}
+.profile-page .intro .clearfix {
+  grid-area: about;
+  container-type: inline-size;
+}
+.profile-page .intro .clearfix > p {
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.profile-page .intro .clearfix > p:last-child {
+  margin-bottom: 0;
+}
+.profile-page .intro .clearfix > p a[href*="dahua.site"],
+.profile-page .intro a[href*="shlab.org.cn"],
+.profile-page .intro .clearfix a[href*="zju.edu.cn"] {
+  white-space: nowrap;
+}
+.profile-page .intro .research-lead {
+  display: block;
+  line-height: 1.45;
+  margin-bottom: 0.22rem;
+  text-wrap: balance;
+}
 @container (max-width: 30rem) {
-  .profile-page .intro .research-lead {display:inline; line-height:inherit;}
-  .profile-page .intro .motto {display:block;}
-}
-.profile-page .intro .portrait-column {grid-area:portrait; align-self:center;}
-.profile-page .intro .profile {width:100%; margin:0;}
-.profile-page .intro .profile figure {margin:0;}
-.profile-page .intro .profile a, .profile-page .intro .profile picture, .profile-page .intro .profile img {display:block;}
-.profile-page .intro .profile a {cursor:zoom-in;}
-.profile-page .intro .profile picture img {
-  width:100%;
-  height:auto;
-  border-radius: 0;
-  box-shadow: 0 0 0 1px var(--blog-border), 0 3px 12px rgba(0,0,0,.065);
-}
-.profile-page .intro .profile-contact {margin:1rem 0 0;}
-.profile-page .intro .profile-contact .wechat-modal {z-index:1055; padding:0;}
-.profile-page .intro .profile-contact .wechat-modal > #WeChatQR {width:min(82vw, 45vh, 320px); height:auto;}
-.profile-page .intro .profile-contact .contact-icons {
-  font-size:clamp(1.15rem, 2.4vw, 1.37rem);
-  justify-content:space-between;
-  gap:0;
-}
-.profile-page .intro .profile-contact .contact-icons > a {align-items:center;justify-content:center;min-height:2rem;flex:1;}
-.profile-page .intro .profile-contact .contact-icons > a:focus-visible,
-.profile-page .intro .profile a:focus-visible {outline:2px solid var(--global-theme-color);outline-offset:3px;}
-@media(max-width:767.98px) {
-  .profile-page .intro {
-    grid-template-columns: minmax(0,1fr) clamp(6.2rem, 29vw, 10rem);
-    grid-template-areas:"heading portrait" "about about" "links links";
-    gap:1.15rem clamp(.65rem,3.5vw,1.35rem);
-    align-items:center;
+  .profile-page .intro .research-lead {
+    display: inline;
+    line-height: inherit;
   }
-  .profile-page .intro .post-title {font-size:clamp(1.4rem,6.55vw,2.38rem); margin-bottom:.45rem;}
-  .profile-page .intro .post-header .desc a > span {white-space:nowrap;}
-  .profile-page .intro .post-header .desc {font-size:clamp(.875rem,3.6vw,1rem);margin:0; line-height:1.45;}
-  .profile-page .intro .portrait-column {display:contents;}
-  .profile-page .intro .profile {grid-area:portrait;}
-  .profile-page .intro .profile-contact {grid-area:links; margin:0; width:min(100%,20rem); justify-self:center;}
-  .profile-page .intro .profile-contact .contact-icons {font-size:1.36rem;}
-  .profile-page .intro .profile-contact .contact-icons > a {min-height:2.5rem;}
-  .profile-page .intro .clearfix > p {line-height:1.5;}
-  .profile-page .intro + .profile-nav {margin-top:1rem;}
+  .profile-page .intro .motto {
+    display: block;
+  }
+}
+.profile-page .intro .portrait-column {
+  grid-area: portrait;
+  align-self: center;
+}
+.profile-page .intro .profile {
+  width: 100%;
+  margin: 0;
+}
+.profile-page .intro .profile figure {
+  margin: 0;
+}
+.profile-page .intro .profile a,
+.profile-page .intro .profile picture,
+.profile-page .intro .profile img {
+  display: block;
+}
+.profile-page .intro .profile a {
+  cursor: zoom-in;
+}
+.profile-page .intro .profile picture img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  box-shadow:
+    0 0 0 1px var(--blog-border),
+    0 3px 12px rgba(0, 0, 0, 0.065);
+}
+.profile-page .intro .profile-contact {
+  margin: 1rem 0 0;
+}
+.profile-page .intro .profile-contact .wechat-modal {
+  z-index: 1055;
+  padding: 0;
+}
+.profile-page .intro .profile-contact .wechat-modal > #WeChatQR {
+  width: min(82vw, 45vh, 320px);
+  height: auto;
+}
+.profile-page .intro .profile-contact .contact-icons {
+  font-size: clamp(1.15rem, 2.4vw, 1.37rem);
+  justify-content: space-between;
+  gap: 0;
+}
+.profile-page .intro .profile-contact .contact-icons > a {
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  flex: 1;
+}
+.profile-page .intro .profile-contact .contact-icons > a:focus-visible,
+.profile-page .intro .profile a:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
+}
+@media (max-width: 767.98px) {
+  .profile-page .intro {
+    grid-template-columns: minmax(0, 1fr) clamp(6.2rem, 29vw, 10rem);
+    grid-template-areas: "heading portrait" "about about" "links links";
+    gap: 1.15rem clamp(0.65rem, 3.5vw, 1.35rem);
+    align-items: center;
+  }
+  .profile-page .intro .post-title {
+    font-size: clamp(1.4rem, 6.55vw, 2.38rem);
+    margin-bottom: 0.45rem;
+  }
+  .profile-page .intro .post-header .desc a > span {
+    white-space: nowrap;
+  }
+  .profile-page .intro .post-header .desc {
+    font-size: clamp(0.875rem, 3.6vw, 1rem);
+    margin: 0;
+    line-height: 1.45;
+  }
+  .profile-page .intro .portrait-column {
+    display: contents;
+  }
+  .profile-page .intro .profile {
+    grid-area: portrait;
+  }
+  .profile-page .intro .profile-contact {
+    grid-area: links;
+    margin: 0;
+    width: min(100%, 20rem);
+    justify-self: center;
+  }
+  .profile-page .intro .profile-contact .contact-icons {
+    font-size: 1.36rem;
+  }
+  .profile-page .intro .profile-contact .contact-icons > a {
+    min-height: 2.5rem;
+  }
+  .profile-page .intro .clearfix > p {
+    line-height: 1.5;
+  }
+  .profile-page .intro + .profile-nav {
+    margin-top: 1rem;
+  }
 }
 
 .profile-page {
-  .intro .clearfix > p:last-child a {color:inherit;}
-  .intro .wechat-link {
-    font:inherit;
-    color:inherit;
-    border:0;
-    padding:0;
-    background:transparent;
-    cursor:pointer;
-    &:hover {text-decoration:underline;}
+  .intro .clearfix > p:last-child a {
+    color: inherit;
   }
-  .intro .motto {color:orange;}
+  .intro .wechat-link {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  .intro .motto {
+    color: orange;
+  }
 
   #news-list {
-    overflow-x:hidden;
-    overflow-y:auto;
-    overflow-anchor:none;
-    scroll-snap-type:y mandatory;
-    scrollbar-width:thin;
-    table {display:block; margin:0;}
-    tbody {display:grid; grid-auto-rows:1fr;}
-    tr {
-      display:grid;
-      grid-template-columns:max(6.7rem, 20%) minmax(0, 1fr);
-      scroll-snap-align:start;
-      align-content:center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overflow-anchor: none;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: thin;
+    table {
+      display: block;
+      margin: 0;
     }
-    th, td {display:block; width:auto !important;}
+    tbody {
+      display: grid;
+      grid-auto-rows: 1fr;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: max(6.7rem, 20%) minmax(0, 1fr);
+      scroll-snap-align: start;
+      align-content: center;
+    }
+    th,
+    td {
+      display: block;
+      width: auto !important;
+    }
     @media (max-width: 520px) {
-      tr {grid-template-columns:4.5rem minmax(0, 1fr);}
+      tr {
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+      }
     }
   }
 
-  .medal {display:inline-block; margin-right:.34rem;}
-  .medal img.emoji {width:1.14rem; height:1.14rem; vertical-align:-.17em;}
+  .medal {
+    display: inline-block;
+    margin-right: 0.34rem;
+  }
+  .medal img.emoji {
+    width: 1.14rem;
+    height: 1.14rem;
+    vertical-align: -0.17em;
+  }
 }

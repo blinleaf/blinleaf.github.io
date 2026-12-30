@@ -4,8 +4,7 @@
     <div
       class="table-responsive"
       {% if include.limit and page.announcements.scrollable %}
-        id="news-list" data-visible="{{ page.announcements.visible | default: 2 }}"
-        role="region" aria-labelledby="news-heading" tabindex="0"
+        id="news-list" data-visible="{{ page.announcements.visible | default: 2 }}" role="region" aria-labelledby="news-heading" tabindex="0"
       {% endif %}
     >
       <table class="table table-sm table-borderless">
