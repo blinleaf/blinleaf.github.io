@@ -332,6 +332,20 @@ html[data-theme="dark"] .profile-page .profile-timeline .tl-logo {
 .profile-page .intro .post-header {
   grid-area: heading;
 }
+.profile-page .intro .post-title {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 400;
+  font-size: 2.55rem;
+  line-height: 3rem;
+  letter-spacing: normal;
+  > .font-weight-bold {
+    font-weight: inherit !important;
+  }
+  .name-zh {
+    font-size: 2.1875rem;
+    line-height: 1;
+  }
+}
 .profile-page .intro .post-header .desc {
   margin-bottom: 1.35rem;
   text-wrap: balance;
@@ -426,7 +440,6 @@ html[data-theme="dark"] .profile-page .profile-timeline .tl-logo {
     align-items: center;
   }
   .profile-page .intro .post-title {
-    font-size: clamp(1.4rem, 6.55vw, 2.38rem);
     margin-bottom: 0.45rem;
   }
   .profile-page .intro .post-header .desc a > span {
