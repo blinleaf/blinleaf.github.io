@@ -42,6 +42,7 @@
       .profile-theme {
         display: grid;
         place-items: center;
+        margin-left: auto;
         width: 4.25rem;
         height: 2.75rem;
         padding: 0;
@@ -87,18 +88,6 @@
             opacity: 0.24;
           }
         }
-      }
-      .profile-nav-cv {
-        display: inline-flex;
-        gap: 0.35rem;
-        align-items: center;
-        justify-content: center;
-        margin-left: auto;
-        min-width: 3rem;
-        min-height: 2.75rem;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: var(--ink);
       }
     }
 
@@ -250,6 +239,14 @@
           font-size: 1.25rem;
           > a {
             min-height: 2.75rem;
+          }
+          .profile-nav-cv {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            line-height: 1;
+            i {
+              display: none;
+            }
           }
         }
       }

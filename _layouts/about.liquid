@@ -139,12 +139,12 @@ layout: default
     const intro = document.querySelector('.profile-page .intro');
     const nav = document.querySelector('.profile-nav');
     const cv = nav.querySelector('.profile-nav-cv');
-    const toggle = navbar.querySelector('.navbar-toggler');
+    const contacts = intro.querySelector('.profile-contact .contact-icons');
     const setNavbarHeight = () => document.documentElement.style.setProperty('--navbar-height', navbar.offsetHeight + 'px');
     function layoutLinks() {
       if (small.matches) {
         intro.before(nav);
-        if (cv && toggle) toggle.before(cv);
+        if (cv && contacts) contacts.prepend(cv);
       } else if (nav.nextElementSibling === intro) {
         intro.after(nav);
         if (cv) nav.append(cv);
