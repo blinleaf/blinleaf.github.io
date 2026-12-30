@@ -3,6 +3,26 @@ const ninja = document.querySelector('ninja-keys');
 
 // the search only covers publications and blog posts
 ninja.data = [{
+  id: "paper-wang2026egotrack",
+  title: "EgoTrack: Learning Humanoid Loco-Manipulation from Human Egocentric Demonstrations",
+  description: "Bin Wang, Zenghao Tang, Pingrui Zhang, ZiRui Wang, Zhangrui Chen, Furui Xu, Liangjun Xing, Yufei Xue, Xinyi Chen, Kaixu Chen, Xiaoxu Xu, Jingbo Wang, Kailin Li, Weinan Zhang    ",
+  section: "Publications",
+  handler: () => {
+    window.location.href = "/#wang2026egotrack";
+  },
+},
+
+{
+  id: "paper-wang2027spavla",
+  title: "SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation",
+  description: "Bin Wang, Xinyi Chen, Mengchen Ma, Pingrui Zhang, Weipeng Zhong, Xiaoxu Xu, Jingli Lin, Shuai Yang, Jiafei Cao, Jingbo Wang, Kailin Li, Weinan Zhang International Conference on Learning Representations (ICLR) International Conference on Learning Representations (ICLR)  2027",
+  section: "Publications",
+  handler: () => {
+    window.location.href = "/#wang2027spavla";
+  },
+},
+
+{
   id: "paper-ye2026spatially",
   title: "Spatially Guided Training for Vision-Language-Action Model",
   description: "Jinhui Ye, Fangjing Wang, Ning Gao, Junqiu Yu, Yangkun Zhu, Bin Wang, Jinyu Zhang, Weiyang Jin, Yanwei Fu, Feng Zheng, Yilun Chen, Jiangmiao Pang International Conference on Learning Representations (ICLR) International Conference on Learning Representations (ICLR)  2026",
