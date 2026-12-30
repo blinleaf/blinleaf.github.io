@@ -219,7 +219,7 @@
 
     .intro {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "portrait" "heading" "links" "about";
+      grid-template-areas: "portrait" "heading" "about" "links";
       row-gap: 0.9rem;
       margin-top: 1.65rem;
 
