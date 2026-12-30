@@ -55,7 +55,7 @@
         Long author lists are shortened so that I always stay visible:
         - I am among the first three authors: everyone up to me, then "et al."
         - otherwise: the first author, "…", me, then "et al."
-        All co-first authors (the leading run of authors marked *) are always shown.
+        Show all co-first authors by default, unless a paper has a custom preview limit.
         Clicking "…" or "et al." shows the full list. Lists up to site.max_author_limit authors are shown in full.
       {%- endcomment -%}
       {%- assign author_array_size = entry.author_array | size -%}
@@ -101,6 +101,7 @@
         {%- if cofirst_end > lead_end -%}
           {%- assign lead_end = cofirst_end -%}
         {%- endif -%}
+        {%- assign lead_end = site.author_preview_limits[entry.key] | default: lead_end -%}
         {%- assign shown_end = lead_end -%}
         {%- if self_index > lead_end -%}
           {%- assign shown_end = self_index -%}

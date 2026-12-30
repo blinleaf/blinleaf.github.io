@@ -11,54 +11,47 @@ layout: default
 {% endif %}
 
 <div class="post profile-page">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
+    <div class="intro">
+      <header class="post-header">
+        <h1 class="post-title">
+          {% if site.title == 'blank' %}
+            <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+            {{ site.last_name }}
+          {% else %}
+            {{ site.title }}
+          {% endif %}
+        </h1>
+        <p class="desc">{{ page.subtitle }}</p>
+      </header>
+
+      <div class="clearfix">{{ content }}</div>
+
+      <div class="portrait-column">
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
+          {% capture sizes %}(min-width: {{ site.max_width }}) 270px, (min-width: 768px) 30vw, (min-width: 552px) 160px, 29vw{% endcapture %}
+          <div class="profile">
+            <a href="{{ profile_image_path | relative_url }}" target="_blank" rel="noopener" aria-label="Open full photo of Bin Wang">
+              {%
+                include figure.liquid loading="eager" path=profile_image_path class="img-fluid" sizes=sizes
+                alt=page.profile.image_alt width=page.profile.image_width height=page.profile.image_height cache_bust=true
+              %}
+            </a>
+            {% if page.profile.more_info %}
+              <div class="more-info">{{ page.profile.more_info }}</div>
+            {% endif %}
+          </div>
         {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
+        {% if page.social %}
+          <div class="profile-contact">
+            <div class="contact-icons">{% include social.liquid %}</div>
+            {% if site.contact_note != blank %}
+              <div class="contact-note">{{ site.contact_note }}</div>
+            {% endif %}
+          </div>
         {% endif %}
       </div>
-    {% endif %}
-
-    <div class="clearfix">
-      {{ content }}
-
-      <!-- Contact links, right after the bio -->
-      {% if page.social %}
-        <div class="profile-contact">
-          <div class="contact-icons">{% include social.liquid %}</div>
-          {% if site.contact_note != blank %}
-            <div class="contact-note">{{ site.contact_note }}</div>
-          {% endif %}
-        </div>
-      {% endif %}
     </div>
 
     <!-- Sticky in-page navigation -->
@@ -87,7 +80,7 @@ layout: default
     <!-- News -->
     {% if show_news %}
       <section id="news" class="profile-section">
-        <h2>News</h2>
+        <h2 id="news-heading">News</h2>
         {% include news.liquid limit=true %}
       </section>
     {% endif %}
@@ -157,3 +150,5 @@ layout: default
     sections.forEach((section) => observer.observe(section));
   })();
 </script>
+
+<script defer src="{{ '/assets/js/profile.js' | relative_url | bust_file_cache }}"></script>

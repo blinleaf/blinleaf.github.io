@@ -9,11 +9,11 @@ middle_name:
 last_name: (王彬)
 contact_note: # optional line under the contact icons on the profile page
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Bin Wang (王彬) is a Ph.D. student in Computer Science at Zhejiang University and Shanghai AI Lab, working on embodied AI and 3D computer vision.
+  Bin Wang (王彬) is a Ph.D. student in Computer Science at Zhejiang University and Shanghai AI Lab, working on robotic manipulation and embodied agents.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: Bin Wang, 王彬, embodied AI, 3D computer vision, robotics, Zhejiang University, Shanghai AI Lab # add your own keywords or leave empty
+keywords: Bin Wang, 王彬, robotic manipulation, embodied agents, egocentric learning, humanoid robotics, spatial intelligence, Zhejiang University, Shanghai AI Lab # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -337,6 +337,10 @@ filtered_bibtex_keywords:
 
 # Maximum number of authors shown in full for each publication (see the author block in _layouts/bib.liquid)
 max_author_limit: 4 # longer author lists are shortened with "…" / "et al." around my name (full list on click); leave blank to always show all authors
+
+# Number of leading authors to display before expanding a long list.
+author_preview_limits:
+  wang2026egotrack: 3
 
 # Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.
 enable_publication_thumbnails: true

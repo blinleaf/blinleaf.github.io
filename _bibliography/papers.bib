@@ -1,6 +1,37 @@
 ---
 ---
 
+@unpublished{wang2026egotrack,
+  year={},
+  title={EgoTrack: Learning Humanoid Loco-Manipulation from Human Egocentric Demonstrations},
+  author={Wang*, Bin and Tang*, Zenghao and Zhang*, Pingrui and Wang*, ZiRui and Chen*, Zhangrui and Xu, Furui and Xing, Liangjun and Xue, Yufei and Chen, Xinyi and Chen, Kaixu and Xu, Xiaoxu and Wang, Jingbo and Li, Kailin and Zhang, Weinan},
+  abstract={We present EgoTrack, a two-stage framework that uses egocentric human demonstrations to reduce the need for robot teleoperation in humanoid loco-manipulation. In public egocentric videos, we preserve the recorded viewpoint and replace the demonstrator's arms with robot arms that follow the retargeted motion. We use the resulting 308K rendered episodes to pretrain a 6B-parameter world action model that jointly predicts future video and whole-body motion. For task adaptation, a person wearing a camera and motion trackers demonstrates the task without a robot. When a humanoid follows this motion, tracking errors can shift both its hands and its viewpoint. We replay the retargeted motion through the humanoid's controller in simulation and use iterative learning control to correct wrist and pelvis commands. We pair the corrected commands with simulated body states and images reconstructed from the head-camera poses of the same rollout. We then adapt the model using these examples alongside a small set of teleoperated demonstrations. We evaluate a Unitree G1 on three real-world tasks, giving partial credit for completing intermediate stages. With the same teleoperation budget, EgoTrack achieves a mean process success rate of 63.2\%, compared with 32.9\% for teleoperation alone. Our code and demo are coming soon.},
+  release_date={2026-12},
+  release_year={2026},
+  arxiv={2612.25410},
+  bibtex_show={true},
+  archiveprefix={arXiv},
+  eprint={2612.25410},
+  note={Under Review},
+  website={https://github.com/blinleaf/EgoTrack},
+  preview={egotrack.png}
+}
+
+@inproceedings{wang2027spavla,
+  title={SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation},
+  author={Wang*, Bin and Chen*, Xinyi and Ma*, Mengchen and Zhang, Pingrui and Zhong, Weipeng and Xu, Xiaoxu and Lin, Jingli and Yang, Shuai and Cao, Jiafei and Wang, Jingbo and Li, Kailin and Zhang, Weinan},
+  abstract={Vision–language–action (VLA) models inherit rich semantic knowledge from pretrained vision–language models (VLMs), yet developing 3D spatial understanding and using it to guide action generation remain challenging. We propose SpaVLA, a spatially enhanced VLA model that connects geometric perception to action generation through explicit, manipulation-relevant 3D spatial understanding. To provide manipulation-relevant spatial supervision, we construct ManiSpatial-565K, a trajectory-aligned 3D spatial question-answering (QA) dataset covering scene-level geometry and target-disambiguating manipulation instructions. Complementing this supervision, SpaVLA fuses multi-level 3D geometric priors from RGB views into both its VLM backbone and action expert, while a progressive training strategy aligns the resulting spatial understanding with robotic control. At execution time, the VLM resolves spatial instructions into explicit target- or destination-level answers that directly condition the action expert. To evaluate how well this spatial understanding supports manipulation, we further introduce SimplerEnv-Spatial, a 20-task benchmark for spatial referring and reasoning. A single SpaVLA checkpoint achieves 48.6\% on MMSI-Bench and 95.1\% on MindCube, with manipulation success rates of 83.1\% on Google Robot under SimplerEnv’s Visual Matching and 65.6\% on SimplerEnv-Spatial. Real-world experiments further demonstrate spatial instruction following under object rearrangement, destination relocation, and illumination changes, while reliable step-level spatial grounding makes SpaVLA an effective System 1 executor for high-level planners in long-horizon, multi-step manipulation.},
+  release_date={2026-12},
+  release_year={2026},
+  arxiv={2612.11628},
+  bibtex_show={true},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  preview={spavla.jpg},
+  website={https://blinleaf.github.io/spavla/},
+  code={https://github.com/blinleaf/SpaVLA}
+}
+
 @inproceedings{yang2026instructvla,
   release_date={2025-07-23},
   release_year={2025},

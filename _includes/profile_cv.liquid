@@ -29,6 +29,7 @@
             <div class="tl-sub">
               {{ item.studyType -}}
               {%- if item.area %} in {{ item.area }}{% endif %}
+              {%- if item.distinction %} {{ item.distinction }}{% endif %}
             </div>
             {% if item.courses.size > 0 %}
               <div class="tl-note">{{ item.courses | join: ' · ' }}</div>
@@ -85,7 +86,16 @@
         <li>
           <span class="tl-date">{{ item.date | split: '-' | join: '.' }}</span>
           <div class="tl-body">
-            <span class="tl-award">{{ item.title }}</span>
+            <span class="tl-award{% if item.emphasize == false %} font-weight-normal{% endif %}">
+              {%- if item.title contains 'Bronze Medal' -%}
+                <span aria-hidden="true" class="medal">{{ ':3rd_place_medal:' | emojify }}</span>
+              {%- elsif item.title contains 'Silver Medal' -%}
+                <span aria-hidden="true" class="medal">{{ ':2nd_place_medal:' | emojify }}</span>
+              {%- elsif item.title contains 'Gold Medal' -%}
+                <span aria-hidden="true" class="medal">{{ ':1st_place_medal:' | emojify }}</span>
+              {%- endif -%}
+              {{ item.title }}
+            </span>
             {% if item.awarder -%}
               <span class="tl-loc">{{ item.awarder }}</span>
             {%- endif %}
