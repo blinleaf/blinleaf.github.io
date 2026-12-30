@@ -11,7 +11,15 @@
     {% when 'bluesky_url' %}
       <a href="{{ social[1] }}" title="Bluesky"><i class="fa-brands fa-bluesky"></i></a>
     {% when 'cv_pdf' %}
-      <a href="{{ social[1] | relative_url }}" title="CV" target="_blank"><i class="ai ai-cv"></i></a>
+      {% unless include.portrait and site.data.socials.xiaohongshu_url %}
+        <a href="{{ social[1] | relative_url }}" title="CV" target="_blank"><i class="ai ai-cv"></i></a>
+      {% endunless %}
+    {% when 'xiaohongshu_url' %}
+      {% if include.portrait %}
+        <a href="{{ social[1] | escape }}" title="Xiaohongshu" aria-label="Xiaohongshu" target="_blank" rel="noopener noreferrer">
+          {% include xiaohongshu.liquid %}
+        </a>
+      {% endif %}
     {% when 'dblp_url' %}
       <a href="{{ social[1] }}" title="DBLP"><i class="ai ai-dblp"></i></a>
     {% when 'discord_id' %}

@@ -324,9 +324,9 @@ html[data-theme="dark"] .profile-page .profile-timeline .tl-logo {
 /* Keep the introduction independent of the photograph's aspect ratio. */
 .profile-page .intro {
   display: grid;
-  grid-template-columns: minmax(0, 32rem) 30%;
+  grid-template-columns: minmax(0, 1fr) 30%;
   grid-template-areas: "heading portrait" "about portrait";
-  column-gap: clamp(1.5rem, 3.5vw, 2rem);
+  column-gap: clamp(1.5rem, 12vw - 4rem, 3rem);
   align-items: start;
 }
 .profile-page .intro .post-header {
@@ -350,22 +350,16 @@ html[data-theme="dark"] .profile-page .profile-timeline .tl-logo {
 .profile-page .intro .clearfix > p:last-child {
   margin-bottom: 0;
 }
-.profile-page .intro .clearfix > p a[href*="dahua.site"],
-.profile-page .intro a[href*="shlab.org.cn"],
-.profile-page .intro .clearfix a[href*="zju.edu.cn"] {
+.profile-page .intro .post-header .desc a:last-child,
+.profile-page .intro .clearfix > p a {
   white-space: nowrap;
 }
-.profile-page .intro .research-lead {
-  display: block;
-  line-height: 1.45;
-  margin-bottom: 0.22rem;
-  text-wrap: balance;
-}
-@container (max-width: 30rem) {
-  .profile-page .intro .research-lead {
-    display: inline;
-    line-height: inherit;
+@media (min-width: 51rem) {
+  .profile-page .intro .clearfix > p:first-child {
+    text-wrap: pretty;
   }
+}
+@container (max-width: 31rem) {
   .profile-page .intro .motto {
     display: block;
   }
@@ -530,3 +524,5 @@ html[data-theme="dark"] .profile-page .profile-timeline .tl-logo {
     vertical-align: -0.17em;
   }
 }
+
+@import "profile-mobile";

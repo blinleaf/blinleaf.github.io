@@ -50,6 +50,7 @@ wechat_qr: WeChat.jpg # filename of your wechat qr-code saved as an image (e.g.,
 # wikipedia_id: # your wikipedia id (Case sensitive)
 # work_url: # work page URL
 x_username: BinBinwang02 # your X handle
+xiaohongshu_url: https://xhslink.com/o/3deopWi2oci
 # youtube_id: # your youtube channel id (youtube.com/@<youtube_id>)
 # zotero_username: # your zotero username
 # custom_social: # can be any name here other than the ones already defined above

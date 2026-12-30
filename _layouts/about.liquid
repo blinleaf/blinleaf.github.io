@@ -17,7 +17,7 @@ layout: default
         <h1 class="post-title">
           {% if site.title == 'blank' %}
             <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-            {{ site.last_name }}
+            <span class="name-zh">{{ site.last_name }}</span>
           {% else %}
             {{ site.title }}
           {% endif %}
@@ -30,7 +30,7 @@ layout: default
       <div class="portrait-column">
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) 270px, (min-width: 768px) 30vw, (min-width: 552px) 160px, 29vw{% endcapture %}
+          {% capture sizes %}(min-width: {{ site.max_width }}) 270px, (min-width: 768px) 30vw, (min-width: 415px) 224px, 54vw{% endcapture %}
           <div class="profile">
             <a href="{{ profile_image_path | relative_url }}" target="_blank" rel="noopener" aria-label="Open full photo of Bin Wang">
               {%
@@ -45,7 +45,7 @@ layout: default
         {% endif %}
         {% if page.social %}
           <div class="profile-contact">
-            <div class="contact-icons">{% include social.liquid %}</div>
+            <div class="contact-icons">{% include social.liquid portrait=true %}</div>
             {% if site.contact_note != blank %}
               <div class="contact-note">{{ site.contact_note }}</div>
             {% endif %}
@@ -81,6 +81,10 @@ layout: default
     {% if show_news %}
       <section id="news" class="profile-section">
         <h2 id="news-heading">News</h2>
+        <div class="news-controls" hidden>
+          <button type="button" aria-label="Newer news" aria-controls="news-list"></button>
+          <button type="button" aria-label="Older news" aria-controls="news-list"></button>
+        </div>
         {% include news.liquid limit=true %}
       </section>
     {% endif %}
@@ -117,6 +121,8 @@ layout: default
       {% include profile_cv.liquid %}
     {% endif %}
 
+    <a href="#top" class="profile-return d-none">Back to top ↑</a>
+
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
       {% include newsletter.liquid center=true %}
     {% endif %}
@@ -128,18 +134,62 @@ layout: default
   (function () {
     const navbar = document.querySelector('nav.navbar');
     if (!navbar) return;
+    // Keep a single set of links in the same order as the mobile reading flow.
+    const small = window.matchMedia('(max-width: 767.98px)');
+    const intro = document.querySelector('.profile-page .intro');
+    const nav = document.querySelector('.profile-nav');
+    const cv = nav.querySelector('.profile-nav-cv');
+    const toggle = navbar.querySelector('.navbar-toggler');
     const setNavbarHeight = () => document.documentElement.style.setProperty('--navbar-height', navbar.offsetHeight + 'px');
-    setNavbarHeight();
+    function layoutLinks() {
+      if (small.matches) {
+        intro.before(nav);
+        if (cv && toggle) toggle.before(cv);
+      } else if (nav.nextElementSibling === intro) {
+        intro.after(nav);
+        if (cv) nav.append(cv);
+        nav.querySelectorAll('[aria-current]').forEach((link) => {
+          link.removeAttribute('aria-current');
+          link.classList.remove('active');
+        });
+      }
+      setNavbarHeight();
+    }
+    layoutLinks();
+    small.addEventListener('change', layoutLinks);
     window.addEventListener('resize', setNavbarHeight);
-  })();
 
-  // highlight the section currently in view in the sticky navigation
-  (function () {
+    // Highlight the section immediately below the sticky links on small screens.
     const links = Array.from(document.querySelectorAll('.profile-nav a[href^="#"]'));
     const sections = links.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    let pending = false;
+    function trackSection() {
+      if (pending || !small.matches) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        if (!small.matches) return;
+        const marker = nav.getBoundingClientRect().bottom + Math.max(32, window.innerHeight * 0.1);
+        const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+        let current = -1;
+        sections.forEach((section, i) => {
+          if (atEnd || section.getBoundingClientRect().top <= marker) current = i;
+        });
+        if (nav.querySelector('.active') === (links[current] || null) && nav.querySelector('[aria-current]') === (links[current] || null)) return;
+        links.forEach((link, i) => {
+          link.classList.toggle('active', i === current);
+          if (i === current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }
+    window.addEventListener('scroll', trackSection, { passive: true });
+    window.addEventListener('resize', trackSection);
+    trackSection();
     if (!('IntersectionObserver' in window) || sections.length === 0) return;
     const observer = new IntersectionObserver(
       (entries) => {
+        if (small.matches) return;
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           links.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
