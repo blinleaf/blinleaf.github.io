@@ -4,7 +4,7 @@ title: profile
 permalink: /
 nav: true
 nav_order: 3
-subtitle: <a href='https://www.en.cs.zju.edu.cn/'>School of Computer Science, <span>Zhejiang University</span></a> &amp;&nbsp;<a href='https://www.shlab.org.cn/'>Shanghai AI Lab</a>
+subtitle: <a href='https://www.en.cs.zju.edu.cn/'>ZJU</a> &amp;&nbsp;<a href='https://www.shlab.org.cn/'>Shanghai AI Lab</a>
 
 profile:
   align: right
