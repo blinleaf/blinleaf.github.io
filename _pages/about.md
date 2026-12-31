@@ -29,7 +29,7 @@ latest_posts:
   enabled: false
 ---
 
-<span class="research-lead">Hi there! I work on <strong>robotic manipulation</strong> and <strong>embodied agents</strong>.</span> My goal is to build humanoids that learn from humans, improve through experience, and independently accomplish everyday tasks. :eyes:
+<span class="research-lead">Hi there! I work on <strong>loco-manipulation</strong> and <strong>embodied agents</strong>.</span> My goal is to build humanoids that learn from humans, improve through experience, and independently accomplish everyday tasks. :eyes:
 
 I’m a Ph.D. student in Computer Science at [Zhejiang University](https://www.zju.edu.cn/english/), advised by [Prof. Dahua Lin](https://dahua.site/), and a joint Ph.D. student at the Embodied AI Center of [Shanghai AI Lab](https://www.shlab.org.cn/).
 
